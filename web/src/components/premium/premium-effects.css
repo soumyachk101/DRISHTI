@@ -1,0 +1,333 @@
+/* Drishti — Premium Effects | 07-Sep-2026 */
+
+/* ============================================================
+ ANIMATED GRADIENT BORDER WRAPPER
+ ============================================================ */
+.glow-border-wrap {
+ position: relative;
+ border-radius: 12px;
+ overflow: hidden;
+}
+.glow-border-wrap::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ padding: 1.5px;
+ border-radius: inherit;
+ background: conic-gradient(
+ from 0deg,
+ var(--glow-color, #ff5e24),
+ transparent 60%,
+ var(--glow-color, #ff5e24) 100%
+ );
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ opacity: 0.4;
+ transition: opacity 0.4s ease;
+ animation: glow-spin 4s linear infinite;
+}
+.glow-border-wrap:hover::before {
+ opacity: 1;
+}
+@keyframes glow-spin {
+ to { --glow-angle: 360deg; }
+}
+
+/* ============================================================
+ ATTACK MAP CONTAINER
+ ============================================================ */
+.attack-map-container {
+ position: relative;
+ border-radius: 16px;
+ overflow: hidden;
+ background: radial-gradient(ellipse at center, rgba(10, 15, 25, 0.9) 0%, rgba(10, 15, 25, 0.98) 100%);
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ box-shadow:
+ 0 0 60px rgba(255, 94, 36, 0.08),
+ 0 0 120px rgba(56, 198, 244, 0.04),
+ inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.attack-map-container::before {
+ content: '';
+ position: absolute;
+ inset: -2px;
+ border-radius: inherit;
+ padding: 2px;
+ background: linear-gradient(135deg, rgba(255, 94, 36, 0.4), transparent 40%, rgba(56, 198, 244, 0.3));
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ pointer-events: none;
+ z-index: 10;
+}
+
+/* ============================================================
+ PREMIUM TYPOGRAPHY
+ ============================================================ */
+.display-xl {
+ font-family: var(--font-display, 'Space Grotesk', sans-serif);
+ font-size: clamp(2.5rem, 5vw, 4.5rem);
+ font-weight: 800;
+ line-height: 1.05;
+ letter-spacing: -0.04em;
+ color: var(--ink-primary, #232629);
+}
+.display-lg {
+ font-family: var(--font-display, 'Space Grotesk', sans-serif);
+ font-size: clamp(2rem, 4vw, 3.5rem);
+ font-weight: 700;
+ line-height: 1.1;
+ letter-spacing: -0.03em;
+}
+.display-md {
+ font-family: var(--font-display, 'Space Grotesk', sans-serif);
+ font-size: clamp(1.5rem, 3vw, 2.25rem);
+ font-weight: 600;
+ line-height: 1.15;
+ letter-spacing: -0.02em;
+}
+.text-gradient {
+ background: linear-gradient(135deg, #ff5e24, #ff8a5c, #38c6f4);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+}
+.text-gradient-animated {
+ background: linear-gradient(135deg, #ff5e24, #ff8a5c, #38c6f4, #ff5e24);
+ background-size: 200% 200%;
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ animation: gradient-shift 4s ease infinite;
+}
+@keyframes gradient-shift {
+ 0%, 100% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
+}
+
+/* ============================================================
+ LIVE STAT CARD
+ ============================================================ */
+.live-stat-card {
+ position: relative;
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.live-stat-card::before {
+ content: '';
+ position: absolute;
+ inset: -1px;
+ border-radius: inherit;
+ padding: 1px;
+ background: linear-gradient(135deg, rgba(255, 94, 36, 0.3), transparent 50%, rgba(56, 198, 244, 0.2));
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ opacity: 0;
+ transition: opacity 0.4s ease;
+ pointer-events: none;
+}
+.live-stat-card:hover::before {
+ opacity: 1;
+}
+.live-stat-card:hover {
+ transform: translateY(-4px) scale(1.02);
+ box-shadow:
+ 0 12px 32px rgba(0, 0, 0, 0.18),
+ 0 0 24px rgba(255, 94, 36, 0.15);
+}
+
+/* ============================================================
+ ZONE CARD
+ ============================================================ */
+.zone-card {
+ position: relative;
+ overflow: hidden;
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zone-card::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, var(--zone-color, #ff5e24), transparent);
+ opacity: 0;
+ transition: opacity 0.3s ease;
+}
+.zone-card:hover::before {
+ opacity: 1;
+}
+.zone-card:hover {
+ transform: translateY(-4px);
+ box-shadow:
+ 0 12px 40px rgba(0, 0, 0, 0.1),
+ 0 0 20px var(--zone-glow, rgba(255, 94, 36, 0.1));
+}
+
+/* ============================================================
+ EXPOSURE GAUGE
+ ============================================================ */
+.exposure-gauge-wrap {
+ position: relative;
+ display: inline-block;
+}
+.exposure-gauge-svg {
+ filter: drop-shadow(0 4px 16px rgba(255, 94, 36, 0.15));
+ transition: filter 0.4s ease;
+}
+.exposure-gauge-wrap:hover .exposure-gauge-svg {
+ filter: drop-shadow(0 8px 24px rgba(255, 94, 36, 0.3));
+}
+.exposure-gauge-center {
+ position: absolute;
+ inset: 0;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ pointer-events: none;
+}
+.exposure-gauge-value {
+ font-family: var(--font-display, 'Space Grotesk', sans-serif);
+ font-weight: 700;
+ font-size: 3rem;
+ color: var(--ink-primary, #232629);
+ line-height: 1;
+ letter-spacing: -0.03em;
+ background: linear-gradient(135deg, #ff5e24, #ff8a5c);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+}
+.exposure-gauge-label {
+ font-family: var(--font-mono, 'JetBrains Mono', monospace);
+ font-size: 0.7rem;
+ color: var(--ink-muted, #989ea4);
+ margin-top: 0.5rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ font-weight: 600;
+}
+
+/* ============================================================
+ SEVERITY CHART
+ ============================================================ */
+.severity-chart-wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 1rem;
+}
+.severity-chart-title {
+ font-family: var(--font-display, 'Space Grotesk', sans-serif);
+ font-size: 0.95rem;
+ font-weight: 600;
+ color: var(--ink-primary, #232629);
+ margin-bottom: 0.5rem;
+}
+.severity-chart-row-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ margin-bottom: 0.4rem;
+}
+.severity-chart-row-label {
+ font-family: var(--font-mono, 'JetBrains Mono', monospace);
+ font-size: 0.7rem;
+ font-weight: 700;
+ color: var(--ink-secondary, #5c6066);
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+}
+.severity-chart-row-sub {
+ font-family: var(--font-mono, 'JetBrains Mono', monospace);
+ font-size: 0.65rem;
+ color: var(--ink-muted, #989ea4);
+}
+.severity-chart-row-track {
+ position: relative;
+ height: 28px;
+ background: rgba(0, 0, 0, 0.04);
+ border-radius: 8px;
+ overflow: hidden;
+}
+.severity-chart-row-fill {
+ height: 100%;
+ border-radius: 8px;
+ position: relative;
+ overflow: hidden;
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.severity-chart-row-shimmer {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(
+ 90deg,
+ transparent 0%,
+ rgba(255, 255, 255, 0.3) 50%,
+ transparent 100%
+ );
+ background-size: 200% 100%;
+ animation: shimmer-sweep 3s ease-in-out infinite;
+}
+.severity-chart-row-value {
+ position: absolute;
+ right: 0.75rem;
+ top: 50%;
+ transform: translateY(-50%);
+ font-family: var(--font-mono, 'JetBrains Mono', monospace);
+ font-size: 0.75rem;
+ font-weight: 700;
+ color: var(--ink-primary, #232629);
+}
+
+/* ============================================================
+ ROUTE ROW
+ ============================================================ */
+.route-row {
+ position: relative;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ padding: 1rem 1.25rem;
+}
+.route-row::before {
+ content: '';
+ position: absolute;
+ left: 0;
+ top: 0;
+ bottom: 0;
+ width: 3px;
+ background: linear-gradient(180deg, transparent, #ff5e24, transparent);
+ transform: scaleY(0);
+ transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.route-row:hover::before {
+ transform: scaleY(1);
+}
+.route-row:hover {
+ background: rgba(255, 94, 36, 0.04);
+ box-shadow: inset 0 0 0 1px rgba(255, 94, 36, 0.1);
+ transform: translateX(4px);
+}
+
+/* ============================================================
+ SKELETON / SHIMMER
+ ============================================================ */
+.skeleton-shimmer {
+ background: linear-gradient(
+ 90deg,
+ rgba(15, 17, 14, 0.04) 0%,
+ rgba(15, 17, 14, 0.10) 50%,
+ rgba(15, 17, 14, 0.04) 100%
+ );
+ background-size: 200% 100%;
+ animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+ 0% { background-position: 200% 0; }
+ 100% { background-position: -200% 0; }
+}
+@keyframes shimmer-sweep {
+ 0% { background-position: 200% 0; }
+ 100% { background-position: -200% 0; }
+}

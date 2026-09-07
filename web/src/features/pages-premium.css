@@ -1,0 +1,430 @@
+/* Drishti — premium page styles (Findings, Remediation, Assets, Report, Paths) */
+
+/* ═══════════════════════════════════════════════════════════════════
+ Findings Premium
+ ═══════════════════════════════════════════════════════════════════ */
+
+.findings-row {
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ opacity: 0;
+ animation: findings-row-enter 0.4s ease-out forwards;
+}
+
+.findings-row:hover {
+ background: rgba(255, 94, 36, 0.03);
+ box-shadow: 0 0 0 1px rgba(255, 94, 36, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes findings-row-enter {
+ from {
+ opacity: 0;
+ transform: translateX(-8px);
+ }
+ to {
+ opacity: 1;
+ transform: translateX(0);
+ }
+}
+
+.severity-badge-critical {
+ animation: severity-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes severity-pulse {
+ 0%, 100% {
+ box-shadow: 0 0 4px rgba(239, 70, 85, 0.25);
+ }
+ 50% {
+ box-shadow: 0 0 14px rgba(239, 70, 85, 0.5), 0 0 2px rgba(239, 70, 85, 0.3);
+ }
+}
+
+.findings-header-gradient {
+ position: relative;
+ display: inline-block;
+}
+.findings-header-gradient::after {
+ content: "";
+ position: absolute;
+ bottom: -4px;
+ left: 0;
+ right: 0;
+ height: 3px;
+ border-radius: 3px;
+ background: linear-gradient(90deg, #ff5e24, #ff8f5e, #ff5e24);
+ background-size: 200% 100%;
+ animation: gradient-shift 3s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+ 0%, 100% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
+}
+
+/* Staggered row delays — set inline via style */
+.findings-row-stagger-0 { animation-delay: 0ms; }
+.findings-row-stagger-1 { animation-delay: 40ms; }
+.findings-row-stagger-2 { animation-delay: 80ms; }
+.findings-row-stagger-3 { animation-delay: 120ms; }
+.findings-row-stagger-4 { animation-delay: 160ms; }
+.findings-row-stagger-5 { animation-delay: 200ms; }
+.findings-row-stagger-6 { animation-delay: 240ms; }
+.findings-row-stagger-7 { animation-delay: 280ms; }
+.findings-row-stagger-8 { animation-delay: 320ms; }
+.findings-row-stagger-9 { animation-delay: 360ms; }
+
+/* Empty state icon float */
+.findings-empty-icon {
+ animation: empty-float 3s ease-in-out infinite;
+}
+
+@keyframes empty-float {
+ 0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(-8px); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Terminal / Remediation Premium
+ ═══════════════════════════════════════════════════════════════════ */
+
+.terminal-window {
+ background: linear-gradient(180deg, #111510 0%, #0d100d 100%);
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.terminal-header-glass {
+ background: rgba(22, 26, 22, 0.85);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminal-line {
+ opacity: 0;
+ animation: terminal-appear 0.35s ease-out forwards;
+}
+
+@keyframes terminal-appear {
+ from {
+ opacity: 0;
+ transform: translateX(-6px);
+ }
+ to {
+ opacity: 1;
+ transform: translateX(0);
+ }
+}
+
+.terminal-cursor {
+ display: inline-block;
+ width: 8px;
+ height: 14px;
+ background: #ff5e24;
+ margin-left: 2px;
+ vertical-align: text-bottom;
+ animation: terminal-blink 1s step-end infinite;
+}
+
+@keyframes terminal-blink {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: 0; }
+}
+
+/* Tab underline slide indicator */
+.remediation-tab {
+ position: relative;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.remediation-tab.active::after {
+ content: "";
+ position: absolute;
+ bottom: -2px;
+ left: 8px;
+ right: 8px;
+ height: 2px;
+ border-radius: 2px;
+ background: #ff5e24;
+ animation: tab-underline-in 0.3s ease-out forwards;
+ box-shadow: 0 0 8px rgba(255, 94, 36, 0.4);
+}
+
+@keyframes tab-underline-in {
+ from { transform: scaleX(0); opacity: 0; }
+ to { transform: scaleX(1); opacity: 1; }
+}
+
+/* Copy button success animation */
+.copy-success-icon {
+ animation: copy-check-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes copy-check-pop {
+ 0% { transform: scale(0.5); opacity: 0; }
+ 100% { transform: scale(1); opacity: 1; }
+}
+
+/* Risk meter bar */
+.risk-meter-fill {
+ transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Asset Cards Premium
+ ═══════════════════════════════════════════════════════════════════ */
+
+.asset-card {
+ position: relative;
+ background: rgba(255, 255, 255, 0.03);
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ border-radius: 16px;
+ transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ overflow: hidden;
+}
+
+.asset-card::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ border-radius: inherit;
+ padding: 1px;
+ background: linear-gradient(
+ var(--card-angle, 135deg),
+ transparent 40%,
+ rgba(255, 94, 36, 0.3) 50%,
+ transparent 60%
+ );
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ opacity: 0;
+ transition: opacity 0.4s ease;
+ pointer-events: none;
+}
+
+.asset-card:hover::before {
+ opacity: 1;
+}
+
+.asset-card:hover {
+ transform: translateY(-6px);
+ box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 94, 36, 0.1);
+}
+
+/* Staggered grid entrance */
+.asset-card-enter {
+ opacity: 0;
+ transform: translateY(20px);
+ animation: asset-card-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes asset-card-enter {
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+.asset-card-stagger-0 { animation-delay: 0ms; }
+.asset-card-stagger-1 { animation-delay: 60ms; }
+.asset-card-stagger-2 { animation-delay: 120ms; }
+.asset-card-stagger-3 { animation-delay: 180ms; }
+.asset-card-stagger-4 { animation-delay: 240ms; }
+.asset-card-stagger-5 { animation-delay: 300ms; }
+.asset-card-stagger-6 { animation-delay: 360ms; }
+.asset-card-stagger-7 { animation-delay: 420ms; }
+
+/* Animated status dot */
+.asset-status-active {
+ animation: asset-status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes asset-status-pulse {
+ 0%, 100% {
+ box-shadow: 0 0 4px currentColor;
+ }
+ 50% {
+ box-shadow: 0 0 10px currentColor, 0 0 2px currentColor;
+ }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Path Flow Premium
+ ═══════════════════════════════════════════════════════════════════ */
+
+.path-node {
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ cursor: pointer;
+}
+.path-node:hover {
+ transform: scale(1.2);
+ filter: drop-shadow(0 0 10px rgba(255, 94, 36, 0.5));
+}
+
+.path-link {
+ stroke-dasharray: 8 4;
+ animation: dash-flow 1.5s linear infinite;
+}
+
+@keyframes dash-flow {
+ to {
+ stroke-dashoffset: -12;
+ }
+}
+
+/* Path card premium */
+.path-card-enter {
+ opacity: 0;
+ transform: translateX(-20px);
+ animation: path-card-enter 0.5s ease-out forwards;
+}
+
+@keyframes path-card-enter {
+ to {
+ opacity: 1;
+ transform: translateX(0);
+ }
+}
+
+.path-card-stagger-0 { animation-delay: 0ms; }
+.path-card-stagger-1 { animation-delay: 50ms; }
+.path-card-stagger-2 { animation-delay: 100ms; }
+.path-card-stagger-3 { animation-delay: 150ms; }
+.path-card-stagger-4 { animation-delay: 200ms; }
+.path-card-stagger-5 { animation-delay: 250ms; }
+.path-card-stagger-6 { animation-delay: 300ms; }
+
+/* ═══════════════════════════════════════════════════════════════════
+ Report Premium
+ ═══════════════════════════════════════════════════════════════════ */
+
+.report-card-glass {
+ background: rgba(255, 255, 255, 0.04);
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border-radius: 12px;
+}
+
+.report-section-enter {
+ opacity: 0;
+ transform: translateY(24px);
+ animation: report-section-enter 0.6s ease-out forwards;
+}
+
+@keyframes report-section-enter {
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+/* Alerts banner slide-in */
+.config-alert-banner {
+ animation: alert-slide-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+ opacity: 0;
+ transform: translateY(-10px);
+}
+
+@keyframes alert-slide-in {
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+/* Report progress bar entrance */
+.report-progress-fill {
+ transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Severity glow border for config cards */
+.config-card-glow-critical {
+ border-left: 3px solid #ef4655;
+ box-shadow: 0 0 12px rgba(239, 70, 85, 0.1);
+}
+.config-card-glow-high {
+ border-left: 3px solid #f0663c;
+ box-shadow: 0 0 12px rgba(240, 102, 60, 0.1);
+}
+.config-card-glow-medium {
+ border-left: 3px solid #f59e42;
+ box-shadow: 0 0 12px rgba(245, 158, 66, 0.1);
+}
+.config-card-glow-low {
+ border-left: 3px solid #2ec27e;
+ box-shadow: 0 0 12px rgba(46, 194, 126, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Premium Pill / Format Selector
+ ═══════════════════════════════════════════════════════════════════ */
+
+.format-pill {
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.format-pill.active {
+ box-shadow: 0 0 20px rgba(255, 94, 36, 0.2), 0 0 0 1px rgba(255, 94, 36, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Count Badge Animation
+ ═══════════════════════════════════════════════════════════════════ */
+
+.count-badge-pop {
+ animation: badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes badge-pop {
+ 0% { transform: scale(0.8); opacity: 0; }
+ 100% { transform: scale(1); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Shimmer Keyframe (used by AnimatedProgressBar)
+ ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes shimmer-slide {
+ 0% { background-position: -200% 0; }
+ 100% { background-position: 200% 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ Reduced motion — always respect user preference
+ ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+ .findings-row,
+ .asset-card-enter,
+ .path-card-enter,
+ .report-section-enter,
+ .config-alert-banner,
+ .severity-badge-critical,
+ .asset-status-active,
+ .terminal-line,
+ .findings-empty-icon {
+ animation: none !important;
+ opacity: 1 !important;
+ transform: none !important;
+ }
+ .findings-row:hover {
+ box-shadow: none;
+ }
+ .asset-card:hover {
+ transform: none;
+ box-shadow: none;
+ }
+ .path-node:hover {
+ transform: none;
+ filter: none;
+ }
+ .risk-meter-fill {
+ transition: none;
+ }
+ .report-progress-fill {
+ transition: none;
+ }
+}

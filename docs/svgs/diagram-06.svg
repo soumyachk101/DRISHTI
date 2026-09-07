@@ -1,127 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" role="img" aria-label="Backend Service Topology: requests flow from Security and Auth through 16 Business Logic services to optional Demo Data seed generation">
- <rect width="940" height="660" fill="#0a0a1a" rx="6"/>
- <text x="470" y="32" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#e0e0e0" letter-spacing="0.5">Backend Service Topology</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-label="Backend Service Topology: every API request passes through Security (JWT auth, rate limiting, error handling) before reaching one of 16 Business Logic services; services optionally generate Demo Data seed files for onboarding">
+ <rect width="960" height="720" fill="#0a0a1a" rx="6"/>
+ <text x="480" y="28" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#e0e0e0" letter-spacing="0.5">Backend Service Topology</text>
 
- <!-- SECURITY -->
- <rect x="18" y="52" width="195" height="290" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="115" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x1F510; SECURITY</text>
- <rect x="30" y="88" width="171" height="46" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="115" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="#e0e0e0">auth.py</text>
- <text x="115" y="119" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.75">JWT + bcrypt · login/refresh/me</text>
- <rect x="30" y="142" width="171" height="46" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="115" y="159" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="#e0e0e0">deps.py</text>
- <text x="115" y="173" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.75">get_current_user · rate limit</text>
- <rect x="30" y="196" width="171" height="46" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="115" y="213" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="#e0e0e0">errors.py</text>
- <text x="115" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.75">HTTPException handlers</text>
- <text x="115" y="260" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.6">every request enters here</text>
- <line x1="115" y1="265" x2="115" y2="275" stroke="#e94560" stroke-width="1.5" stroke-dasharray="3,2"/>
- <text x="115" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e94560">entry gate</text>
+ <!-- ======= SECURITY PANEL ======= -->
+ <rect x="18" y="46" width="166" height="230" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="101" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x1F510; SECURITY</text>
+ <text x="101" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.55">Every request passes through</text>
 
- <!-- Arrow S → B -->
- <line x1="213" y1="175" x2="255" y2="175" stroke="#38c6f4" stroke-width="1.5"/>
- <polygon points="255.0,175.0 247.0,179.0 247.0,171.0" fill="#38c6f4" opacity="1.0"/>
- <rect x="218" y="162" width="30" height="26" rx="3" fill="#0a0a1a" stroke="none"/>
- <text x="233" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">JWT</text>
- <text x="233" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">token</text>
+ <rect x="28" y="92" width="146" height="34" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="101" y="107" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">CORS</text>
+ <text x="101" y="120" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.65">chrome-extension + web</text>
 
- <!-- BUSINESS -->
- <rect x="255" y="52" width="530" height="590" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="520" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x2699;&#xFE0F; BUSINESS LOGIC — 16 Services</text>
+ <rect x="28" y="132" width="146" height="34" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="101" y="147" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">JWT Auth</text>
+ <text x="101" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.65">login / refresh / /me</text>
+
+ <rect x="28" y="172" width="146" height="34" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="101" y="187" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">Rate Limiter</text>
+ <text x="101" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.65">per-IP + per-user</text>
+
+ <rect x="28" y="212" width="146" height="34" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="101" y="227" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">Error Handler</text>
+ <text x="101" y="240" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.65">HTTPException envelope</text>
+
+ <text x="101" y="268" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e94560">entry gate</text>
+
+ <!-- Arrow: Security → Business -->
+ <line x1="184" y1="175" x2="224" y2="175" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="224.0,175.0 216.0,179.0 216.0,171.0" fill="#38c6f4"/>
+ <rect x="186" y="162" width="30" height="26" rx="3" fill="#0a0a1a" stroke="none"/>
+ <text x="201" y="174" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">JWT</text>
+ <text x="201" y="185" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">token</text>
+
+ <!-- ======= BUSINESS LOGIC PANEL (4×4 = 16 services) ======= -->
+ <rect x="224" y="46" width="608" height="558" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="528" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x2699;&#xFE0F; BUSINESS LOGIC — 16 Services</text>
 
  <!-- Row 1 -->
- <rect x="265" y="86" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="325" y="103" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">risk_engine.py</text>
- <text x="325" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Graph + node pricing</text>
+ <rect x="234" y="84" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="303" y="99" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">health</text>
+ <text x="303" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">liveness probe</text>
 
- <rect x="393" y="86" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="453" y="103" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">attack_paths.py</text>
- <text x="453" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Yen's k-shortest paths</text>
+ <rect x="378" y="84" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="447" y="99" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">auth</text>
+ <text x="447" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">register / login / refresh</text>
 
- <rect x="521" y="86" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="581" y="103" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">impact.py</text>
- <text x="581" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Dollar × CVSS</text>
+ <rect x="522" y="84" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="591" y="99" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">org</text>
+ <text x="591" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">org CRUD + settings</text>
 
- <rect x="649" y="86" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="709" y="103" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">recompute.py</text>
- <text x="709" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Exposure on events</text>
+ <rect x="666" y="84" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="735" y="99" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">ingest</text>
+ <text x="735" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">agent payload normalisation</text>
 
  <!-- Row 2 -->
- <rect x="265" y="148" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="325" y="165" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">ingest.py</text>
- <text x="325" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Agent payload norm</text>
+ <rect x="234" y="132" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="303" y="147" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">assets</text>
+ <text x="303" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">asset inventory</text>
 
- <rect x="393" y="148" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="453" y="165" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">urltrust/</text>
- <text x="453" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">URL scoring · heuristic+ML</text>
+ <rect x="378" y="132" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="447" y="147" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">findings</text>
+ <text x="447" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">CVE findings CRUD</text>
 
- <rect x="521" y="148" width="120" height="54" rx="4" fill="#16213e" stroke="#f4d03f" stroke-width="2"/>
- <text x="581" y="165" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#f4d03f">deepscan/</text>
- <text x="581" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">nmap · CVE lookup</text>
+ <rect x="522" y="132" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="591" y="147" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">graph</text>
+ <text x="591" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">NetworkX DiGraph build</text>
 
- <rect x="649" y="148" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="709" y="165" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">netconfig/</text>
- <text x="709" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Cisco config gen</text>
+ <rect x="666" y="132" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="735" y="147" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">paths</text>
+ <text x="735" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">Yen's k-shortest paths</text>
 
  <!-- Row 3 -->
- <rect x="265" y="210" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="325" y="227" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">live.py</text>
- <text x="325" y="241" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">mDNS + DNS device orch</text>
+ <rect x="234" y="180" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="303" y="195" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">ai</text>
+ <text x="303" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">LLM remediation plans</text>
 
- <rect x="393" y="210" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="453" y="227" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">intel.py</text>
- <text x="453" y="241" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Threat feeds enrichment</text>
+ <rect x="378" y="180" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="447" y="195" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">dashboard</text>
+ <text x="447" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">metrics aggregation</text>
 
- <rect x="521" y="210" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="581" y="227" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">autoscan.py</text>
- <text x="581" y="241" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Scheduled · APScheduler</text>
+ <rect x="522" y="180" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="591" y="195" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">report</text>
+ <text x="591" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">PDF / JSON exports</text>
 
- <rect x="649" y="210" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="709" y="227" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">hardening.py</text>
- <text x="709" y="241" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Ansible playbooks</text>
+ <rect x="666" y="180" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="735" y="195" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">live</text>
+ <text x="735" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">WebSocket telemetry</text>
 
  <!-- Row 4 -->
- <rect x="265" y="272" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="325" y="289" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">telegram_alerts</text>
- <text x="325" y="303" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Bot notifications</text>
+ <rect x="234" y="228" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="303" y="243" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">netconfig</text>
+ <text x="303" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">Cisco config generation</text>
 
- <rect x="393" y="272" width="120" height="54" rx="4" fill="#16213e" stroke="#f4d03f" stroke-width="2"/>
- <text x="453" y="289" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#f4d03f">ai/</text>
- <text x="453" y="303" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">LLM client + prompts</text>
+ <rect x="378" y="228" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="447" y="243" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">urltrust</text>
+ <text x="447" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">URL reputation scoring</text>
 
- <rect x="521" y="272" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="581" y="289" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">accounts.py</text>
- <text x="581" y="303" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">User + org mgmt</text>
+ <rect x="522" y="228" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="591" y="243" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">enterprise_auth</text>
+ <text x="591" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">SSO / SAML / OAuth</text>
 
- <rect x="649" y="272" width="120" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="709" y="289" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">dashboard_svc</text>
- <text x="709" y="303" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.75">Metrics aggregation</text>
+ <rect x="666" y="228" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="735" y="243" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">live_ws</text>
+ <text x="735" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">WebSocket connections</text>
 
- <!-- Bottom note in business -->
- <text x="520" y="370" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.5">Each service is independently deployable and rate-limited</text>
+ <!-- Row 5 -->
+ <rect x="234" y="276" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="303" y="291" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">billing</text>
+ <text x="303" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">subscription + usage</text>
 
- <!-- Arrow B → Seed -->
- <line x1="785" y1="210" x2="840" y2="210" stroke="#38c6f4" stroke-width="1.5"/>
- <polygon points="840.0,210.0 832.0,214.0 832.0,206.0" fill="#38c6f4" opacity="1.0"/>
- <rect x="790" y="197" width="38" height="26" rx="3" fill="#0a0a1a" stroke="none"/>
- <text x="809" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">generates</text>
- <text x="809" y="219" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">seed data</text>
+ <rect x="378" y="276" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="447" y="291" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">rbac</text>
+ <text x="447" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">role-based access</text>
 
- <!-- SEED -->
- <rect x="840" y="52" width="88" height="130" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="884" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x1F331; SEED</text>
- <rect x="850" y="88" width="68" height="38" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="884" y="104" text-anchor="middle" font-family="monospace,sans-serif" font-size="10" font-weight="600" fill="#e0e0e0">acme.py</text>
- <text x="884" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.75">Acme Retail seed</text>
- <rect x="850" y="134" width="68" height="38" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
- <text x="884" y="150" text-anchor="middle" font-family="monospace,sans-serif" font-size="10" font-weight="600" fill="#e0e0e0">fixtures/</text>
- <text x="884" y="163" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.75">JSON scan data</text>
+ <rect x="522" y="276" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="591" y="291" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">alerts</text>
+ <text x="591" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">Telegram + webhook</text>
 
- <!-- Legend -->
- <rect x="18" y="560" width="910" height="70" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="1" opacity="0.8"/>
- <rect x="28" y="575" width="12" height="12" rx="2" fill="#16213e" stroke="#f4d03f" stroke-width="2"/>
- <text x="48" y="586" font-family="system-ui,sans-serif" font-size="10" fill="#f4d03f" font-weight="600">Crown jewel services</text>
- <text x="28" y="605" font-family="system-ui,sans-serif" font-size="10" fill="#e0e0e0" opacity="0.85">&#x2192; Security layer validates JWT + rate-limits every request before it reaches Business services.</text>
- <text x="28" y="620" font-family="system-ui,sans-serif" font-size="10" fill="#e0e0e0" opacity="0.85">&#x2192; Business services can optionally write Demo Data seed files for onboarding new orgs.</text>
+ <rect x="666" y="276" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="735" y="291" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#e0e0e0">wifi</text>
+ <text x="735" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">Wi-Fi recon + BSSID</text>
+
+ <!-- ======= OPTIONAL: WEBSOCKET TELEMETRY ======= -->
+ <rect x="666" y="328" width="138" height="42" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1" stroke-dasharray="4,2"/>
+ <text x="735" y="343" text-anchor="middle" font-family="monospace,sans-serif" font-size="8" font-weight="600" fill="#38c6f4" opacity="0.85">&#x1F4E1; WebSocket</text>
+ <text x="735" y="356" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e0e0e0" opacity="0.65">live_ws push</text>
+
+ <!-- ======= DEMO SEED PANEL ======= -->
+ <rect x="234" y="390" width="300" height="140" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="384" y="410" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x1F331; DEMO SEED (optional)</text>
+ <text x="384" y="426" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.55">Services write seed files for onboarding</text>
+
+ <rect x="244" y="440" width="130" height="38" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="309" y="455" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">seed_acme.py</text>
+ <text x="309" y="468" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.65">Acme Retail network</text>
+
+ <rect x="382" y="440" width="130" height="38" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="1"/>
+ <text x="447" y="455" text-anchor="middle" font-family="monospace,sans-serif" font-size="9" font-weight="600" fill="#e0e0e0">fixtures/</text>
+ <text x="447" y="468" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e0e0e0" opacity="0.65">JSON scan + CVE data</text>
+
+ <!-- Arrow: Business → Seed (optional) -->
+ <line x1="303" y1="328" x2="303" y2="390" stroke="#38c6f4" stroke-width="1.2" stroke-dasharray="4,2"/>
+ <polygon points="299.0,382.0 303,390 307.0,382.0" fill="#38c6f4"/>
+ <rect x="264" y="366" width="50" height="22" rx="3" fill="#0a0a1a" stroke="none"/>
+ <text x="289" y="378" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">optionally</text>
+ <text x="289" y="389" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">writes seed</text>
+
+ <!-- ======= LEGEND ======= -->
+ <rect x="18" y="564" width="924" height="130" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="1" opacity="0.85"/>
+ <text x="28" y="584" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.9">&#x2192; Security layer validates JWT token + rate-limits every request before it reaches Business Logic services.</text>
+ <text x="28" y="600" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.9">&#x2192; 16 services cover health, auth, org, ingest, assets, findings, graph, paths, ai, dashboard, report, live, netconfig, urltrust,</text>
+ <text x="40" y="614" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.9">enterprise_auth, live_ws, billing, rbac, alerts, wifi.</text>
+ <text x="28" y="634" font-family="system-ui,sans-serif" font-size="9" fill="#e0e0e0" opacity="0.9">&#x2192; Business services can optionally write Demo Data seed files (seed_acme.py + fixtures/) for onboarding new orgs.</text>
+ <rect x="700" y="568" width="10" height="10" rx="2" fill="#16213e" stroke="#f4d03f" stroke-width="2"/>
+ <text x="716" y="577" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f">Crown jewel service</text>
+ <rect x="820" y="568" width="22" height="10" rx="2" fill="none" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="4,2"/>
+ <text x="848" y="577" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">Optional / auxiliary</text>
  </svg>

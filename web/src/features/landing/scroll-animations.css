@@ -1,0 +1,330 @@
+/* ============================================================
+ LANDING — PREMIUM SCROLL ANIMATIONS
+ Curated reveal patterns, not generic fade-in
+ ============================================================ */
+
+/* ── Base: all premium reveal targets start hidden ── */
+.reveal-fade,
+.reveal-signal,
+.reveal-pulse,
+.reveal-stream,
+.reveal-stream-left,
+.reveal-stream-right,
+.reveal-glitch,
+.reveal-scale,
+.reveal-tilt {
+ opacity: 0;
+ will-change: transform, opacity;
+}
+
+/* ── Pattern: plain fade-up (default fallback) ── */
+.reveal-fade {
+ transform: translateY(28px);
+ transition:
+ opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-fade.is-visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+
+/* ── Pattern: scale-up with blur ── */
+.reveal-scale {
+ transform: scale(0.94) translateY(20px);
+ filter: blur(6px);
+ transition:
+ opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+ filter 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale.is-visible {
+ opacity: 1;
+ transform: scale(1) translateY(0);
+ filter: blur(0);
+}
+
+/* ── Pattern: 3D tilt-in ── */
+.reveal-tilt {
+ transform: perspective(1400px) rotateY(-8deg) rotateX(4deg) translateY(40px);
+ transform-origin: 50% 50%;
+ transition:
+ opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-tilt.is-visible {
+ opacity: 1;
+ transform: perspective(1400px) rotateY(0deg) rotateX(0deg) translateY(0);
+}
+
+/* ── Pattern: terminal decoding (blur in) ── */
+.reveal-signal {
+ filter: blur(12px) brightness(0.5);
+ transform: translateY(14px);
+ transition:
+ opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+ filter 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-signal.is-visible {
+ opacity: 1;
+ transform: translateY(0);
+ filter: blur(0) brightness(1);
+}
+
+/* ── Pattern: pulse radial expansion ── */
+.reveal-pulse {
+ transform: scale(0.88);
+ opacity: 0;
+ transition:
+ opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reveal-pulse.is-visible {
+ opacity: 1;
+ transform: scale(1);
+}
+
+/* ── Pattern: stream slide from sides ── */
+.reveal-stream-left {
+ transform: translateX(-60px);
+ transition:
+ opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-stream-right {
+ transform: translateX(60px);
+ transition:
+ opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-stream-left.is-visible,
+.reveal-stream-right.is-visible {
+ opacity: 1;
+ transform: translateX(0);
+}
+
+/* ── Pattern: micro-glitch settle ── */
+.reveal-glitch {
+ animation: glitch-jitter 0.08s ease-in-out 3;
+ transition:
+ opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+ transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+.reveal-glitch.is-visible {
+ opacity: 1;
+ transform: translateX(0) translateY(0);
+ animation: none;
+}
+@keyframes glitch-jitter {
+ 0%, 100% { transform: translateX(0); }
+ 25% { transform: translateX(-3px); }
+ 50% { transform: translateX(2px); }
+ 75% { transform: translateX(-1px); }
+}
+
+/* ── Pattern A: "Signal Decode" — blur-in from illegible to clear ── */
+.reveal-signal {
+ filter: blur(12px);
+ transform: translateY(16px);
+ transition:
+ opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+ filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-signal.is-visible {
+ opacity: 1;
+ filter: blur(0);
+ transform: translateY(0);
+}
+
+/* ── Pattern B: "Threat Pulse" — radial expansion reveals content ── */
+.reveal-pulse {
+ clip-path: circle(0% at 50% 50%);
+ transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-pulse.is-visible {
+ clip-path: circle(75% at 50% 50%);
+}
+
+/* ── Pattern C: "Data Stream" — alternating side slides with glitch ── */
+.reveal-stream-left {
+ transform: translateX(-40px);
+ opacity: 0;
+ transition:
+ opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-stream-right {
+ transform: translateX(40px);
+ opacity: 0;
+ transition:
+ opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-stream-left.is-visible,
+.reveal-stream-right.is-visible {
+ opacity: 1;
+ transform: translateX(0);
+}
+
+/* ── Pattern D: "Threat Glitch" — subtle jitter then settle ── */
+.reveal-glitch {
+ animation: none;
+}
+
+.reveal-glitch.is-visible {
+ animation: glitchSettle 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes glitchSettle {
+ 0% {
+ opacity: 0;
+ transform: translateY(12px);
+ filter: blur(2px);
+ }
+ 30% {
+ opacity: 0.6;
+ transform: translateY(-2px) skewX(-1deg);
+ filter: blur(0);
+ }
+ 60% {
+ transform: translateY(1px) skewX(0.5deg);
+ }
+ 100% {
+ opacity: 1;
+ transform: translateY(0) skewX(0);
+ filter: blur(0);
+ }
+}
+
+/* ── Stagger children with data-delay attribute ── */
+[data-reveal-delay="1"] { transition-delay: 80ms !important; animation-delay: 80ms !important; }
+[data-reveal-delay="2"] { transition-delay: 160ms !important; animation-delay: 160ms !important; }
+[data-reveal-delay="3"] { transition-delay: 240ms !important; animation-delay: 240ms !important; }
+[data-reveal-delay="4"] { transition-delay: 320ms !important; animation-delay: 320ms !important; }
+[data-reveal-delay="5"] { transition-delay: 400ms !important; animation-delay: 400ms !important; }
+
+/* ── Parallax background layer ── */
+.hml-parallax-bg {
+ will-change: transform;
+ transition: transform 0.1s linear;
+}
+
+/* ── Scroll progress indicator ── */
+.hml-scroll-progress-bar {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 3px;
+ background: linear-gradient(90deg, #ea580c, #ef4444, #f97316);
+ transform-origin: 0%;
+ z-index: 9999;
+ box-shadow: 0 0 10px rgba(234, 88, 12, 0.6), 0 0 3px rgba(239, 68, 68, 0.8);
+ transition: width 0.05s linear;
+}
+
+/* ── Horizontal metrics ticker ── */
+.hml-horizontal-ticker {
+ position: relative;
+ overflow: hidden;
+ padding-block: 2.5rem;
+ background: var(--color-surface-base, #06080c);
+ border-top: 1px solid rgba(255, 255, 255, 0.06);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hml-horizontal-ticker-track {
+ display: flex;
+ gap: 4rem;
+ animation: tickerScroll 30s linear infinite;
+ width: max-content;
+}
+
+.hml-horizontal-ticker:hover .hml-horizontal-ticker-track {
+ animation-play-state: paused;
+}
+
+.hml-ticker-item {
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ white-space: nowrap;
+ flex-shrink: 0;
+}
+
+.hml-ticker-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: var(--color-accent, #ea580c);
+ box-shadow: 0 0 10px rgba(234, 88, 12, 0.7);
+ animation: livePulse 2s ease-in-out infinite;
+}
+
+.hml-ticker-label {
+ font-family: var(--font-family-mono, "JetBrains Mono", monospace);
+ font-size: 0.8rem;
+ font-weight: 600;
+ color: #94a3b8;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+}
+
+.hml-ticker-value {
+ font-family: var(--font-family-primary, "Inter", sans-serif);
+ font-size: 1.1rem;
+ font-weight: 800;
+ color: #f1f5f9;
+}
+
+@keyframes tickerScroll {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-50%); }
+}
+
+/* ── prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+ .reveal-signal,
+ .reveal-pulse,
+ .reveal-stream-left,
+ .reveal-stream-right,
+ .reveal-glitch {
+ opacity: 1 !important;
+ filter: none !important;
+ transform: none !important;
+ clip-path: none !important;
+ transition: none !important;
+ animation: none !important;
+ }
+
+ .hml-horizontal-ticker-track {
+ animation: none;
+ }
+
+ .hml-parallax-bg {
+ transform: none !important;
+ transition: none !important;
+ }
+
+ .hml-scroll-progress-bar {
+ transition: none;
+ }
+}
+
+/* ── Mobile: reduce animation complexity ── */
+@media (max-width: 768px) {
+ .reveal-pulse.is-visible {
+ clip-path: none;
+ }
+
+ .hml-horizontal-ticker-track {
+ animation-duration: 20s;
+ gap: 2rem;
+ }
+}

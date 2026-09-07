@@ -1,0 +1,532 @@
+/* ============================================================
+ LANDING — PREMIUM ENHANCEMENTS (cinematic, typographic, anim)
+ ============================================================ */
+
+/* ── Hero Premium: Scanline + Text scramble + ambient particles ── */
+.hero-section::after {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: repeating-linear-gradient(
+ 0deg,
+ transparent,
+ transparent 2px,
+ rgba(0, 0, 0, 0.025) 2px,
+ rgba(0, 0, 0, 0.025) 4px
+ );
+ pointer-events: none;
+ z-index: 2;
+}
+
+.hero-gradient-text {
+ background: linear-gradient(
+ 135deg,
+ #ffffff 0%,
+ #fb923c 30%,
+ #ff5e24 55%,
+ #38c6f4 85%,
+ #ffffff 100%
+ );
+ background-size: 300% 300%;
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ color: transparent;
+ animation: gradient-shift 4s ease infinite;
+}
+
+/* Premium CTA shimmer sweep */
+.btn-glow__shimmer {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(
+ 90deg,
+ transparent 0%,
+ rgba(255, 255, 255, 0.2) 50%,
+ transparent 100%
+ );
+ background-size: 200% 100%;
+ animation: shimmer-sweep 3s ease-in-out infinite;
+ border-radius: inherit;
+ pointer-events: none;
+}
+
+/* ── Scroll Progress Bar glow ── */
+.hml-scroll-progress-bar {
+ box-shadow: 0 0 12px rgba(234, 88, 12, 0.5), 0 0 4px rgba(234, 88, 12, 0.8);
+}
+
+/* ── Pipeline cards entrance reveal ── */
+.pipeline-card {
+ opacity: 0;
+ transform: translateY(40px) scale(0.97);
+ transition:
+ opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+ transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+ box-shadow 0.4s ease,
+ border-color 0.4s ease;
+}
+
+.pipeline-card.is-visible {
+ opacity: 1;
+ transform: translateY(0) scale(1);
+}
+
+/* Pipeline card inner glow */
+.pipeline-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 4px;
+ border-radius: 20px 20px 0 0;
+ opacity: 0;
+ transition: opacity 0.4s ease;
+}
+
+.pipeline-card:hover::before {
+ opacity: 1;
+}
+
+.pipeline-card-visual-box {
+ position: relative;
+ overflow: hidden;
+}
+
+.pipeline-card-visual-box::after {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 100%;
+ background: linear-gradient(
+ 90deg,
+ transparent,
+ rgba(255, 255, 255, 0.03),
+ transparent
+ );
+ transition: left 0.6s ease;
+}
+
+.pipeline-card:hover .pipeline-card-visual-box::after {
+ left: 100%;
+}
+
+/* ── Pillar Card Premium Depth ── */
+.pillar-card {
+ transform-style: preserve-3d;
+ perspective: 1000px;
+}
+
+.pillar-card::after {
+ content: '';
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ background: radial-gradient(
+ circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+ rgba(255, 94, 36, 0.06) 0%,
+ transparent 50%
+ );
+ opacity: 0;
+ transition: opacity 0.4s ease;
+ pointer-events: none;
+}
+
+.pillar-card:hover::after {
+ opacity: 1;
+}
+
+.pillar-icon-wrap {
+ transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+ position: relative;
+}
+
+.pillar-icon-wrap::after {
+ content: '';
+ position: absolute;
+ inset: -4px;
+ border-radius: inherit;
+ background: inherit;
+ opacity: 0;
+ filter: blur(8px);
+ transition: opacity 0.4s ease;
+ z-index: -1;
+}
+
+.pillar-card:hover .pillar-icon-wrap::after {
+ opacity: 0.4;
+}
+
+.pillar-card:hover .pillar-icon-wrap {
+ transform: scale(1.1) translateZ(10px);
+}
+
+/* ── Interactive Path Section Premium ── */
+.hml-path-card {
+ position: relative;
+ overflow: hidden;
+}
+
+.hml-path-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: linear-gradient(
+ 90deg,
+ transparent,
+ var(--color-accent),
+ transparent
+ );
+ opacity: 0;
+ transition: opacity 0.3s ease;
+}
+
+.hml-path-card:hover::before {
+ opacity: 0.5;
+}
+
+/* Hop node animation */
+.hml-hop-node {
+ position: relative;
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hml-hop-node:hover {
+ transform: translateY(-6px) scale(1.03);
+ z-index: 5;
+}
+
+.hml-hop-node::after {
+ content: '';
+ position: absolute;
+ inset: -2px;
+ border-radius: inherit;
+ opacity: 0;
+ transition: opacity 0.3s ease;
+ pointer-events: none;
+}
+
+.hml-hop-node--entry::after {
+ box-shadow: 0 0 20px rgba(225, 29, 72, 0.3);
+}
+
+.hml-hop-node--target::after {
+ box-shadow: 0 0 20px rgba(234, 88, 12, 0.4);
+}
+
+.hml-hop-node:hover::after {
+ opacity: 1;
+}
+
+/* Arrow animation between hops */
+.hml-hop-arrow {
+ position: relative;
+}
+
+.hml-hop-arrow::after {
+ content: '';
+ position: absolute;
+ top: 50%;
+ left: -8px;
+ right: -8px;
+ height: 2px;
+ background: linear-gradient(90deg, var(--color-accent), transparent);
+ transform: translateY(-50%);
+ opacity: 0.3;
+ transition: opacity 0.3s ease;
+}
+
+.hml-path-card:hover .hml-hop-arrow::after {
+ opacity: 0.8;
+}
+
+/* Metrics card entrance */
+.hml-metric-card {
+ transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+ position: relative;
+ overflow: hidden;
+}
+
+.hml-metric-card:hover {
+ transform: translateY(-3px);
+ box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hml-metric-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 3px;
+ height: 0;
+ background: var(--color-accent);
+ border-radius: 3px;
+ transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hml-metric-card:hover::before {
+ height: 100%;
+}
+
+/* ── Terminal Section Premium ── */
+.hml-terminal {
+ position: relative;
+ overflow: hidden;
+}
+
+.hml-terminal::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 100%;
+ background: linear-gradient(
+ 180deg,
+ rgba(255, 255, 255, 0.02) 0%,
+ transparent 20%
+ );
+ pointer-events: none;
+ z-index: 1;
+}
+
+/* Typing cursor for terminal */
+.terminal-cursor {
+ display: inline-block;
+ width: 8px;
+ height: 16px;
+ background: var(--color-accent);
+ margin-left: 2px;
+ animation: blink 1s step-end infinite;
+ vertical-align: text-bottom;
+}
+
+@keyframes blink {
+ 50% { opacity: 0; }
+}
+
+/* ── FAQ Premium ── */
+.hml-faq-item {
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+ position: relative;
+ overflow: hidden;
+}
+
+.hml-faq-item::before {
+ content: '';
+ position: absolute;
+ left: 0;
+ top: 0;
+ bottom: 0;
+ width: 3px;
+ background: var(--color-accent);
+ transform: scaleY(0);
+ transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+ border-radius: 3px;
+}
+
+.hml-faq-item:hover::before,
+.hml-faq-item--open::before {
+ transform: scaleY(1);
+}
+
+.hml-faq-item:hover {
+ border-color: rgba(234, 88, 12, 0.25);
+ box-shadow: 0 4px 20px rgba(234, 88, 12, 0.08);
+}
+
+.hml-faq-badge {
+ display: inline-flex;
+ padding: 0.2rem 0.55rem;
+ background: rgba(234, 88, 12, 0.08);
+ border: 1px solid rgba(234, 88, 12, 0.2);
+ border-radius: 6px;
+ font-family: var(--font-family-mono);
+ font-size: 0.65rem;
+ font-weight: 700;
+ color: var(--color-accent);
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ margin-right: 0.75rem;
+ white-space: nowrap;
+}
+
+/* ── CTA Band Premium ── */
+.hml-cta-band {
+ position: relative;
+ overflow: hidden;
+}
+
+.hml-cta-band::before {
+ content: '';
+ position: absolute;
+ top: -50%;
+ left: -50%;
+ width: 200%;
+ height: 200%;
+ background: conic-gradient(
+ from 0deg at 50% 50%,
+ transparent 0deg,
+ rgba(234, 88, 12, 0.03) 60deg,
+ transparent 120deg,
+ rgba(56, 198, 244, 0.02) 200deg,
+ transparent 260deg,
+ rgba(124, 58, 237, 0.02) 320deg,
+ transparent 360deg
+ );
+ animation: rotate 20s linear infinite;
+ pointer-events: none;
+}
+
+@keyframes rotate {
+ to { transform: rotate(360deg); }
+}
+
+.hml-cta-band:hover::before {
+ animation-duration: 8s;
+}
+
+/* ── Footer Premium ── */
+.hml-footer {
+ position: relative;
+ overflow: hidden;
+}
+
+.hml-footer::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: linear-gradient(
+ 90deg,
+ transparent,
+ rgba(255, 94, 36, 0.3),
+ transparent
+ );
+}
+
+/* ── Section dividers ── */
+.section-glow-divider {
+ height: 1px;
+ background: linear-gradient(
+ 90deg,
+ transparent 0%,
+ rgba(255, 94, 36, 0.15) 20%,
+ rgba(255, 94, 36, 0.3) 50%,
+ rgba(255, 94, 36, 0.15) 80%,
+ transparent 100%
+ );
+ border: none;
+ margin: 0;
+}
+
+/* ── Premium section entrance animations ── */
+.reveal-section {
+ opacity: 0;
+ transform: translateY(30px);
+ transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section--visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal-children > * {
+ opacity: 0;
+ transform: translateY(20px);
+ transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-children--visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+.reveal-children--visible > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+.reveal-children--visible > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+.reveal-children--visible > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+.reveal-children--visible > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+.reveal-children--visible > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+
+/* ── Text reveal animation ── */
+.text-reveal-mask {
+ overflow: hidden;
+}
+
+.text-reveal-mask > * {
+ transform: translateY(100%);
+ transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-reveal-mask--visible > * {
+ transform: translateY(0);
+}
+
+/* ── Glow divider lines ── */
+.glow-line {
+ height: 1px;
+ border: none;
+ background: linear-gradient(
+ 90deg,
+ transparent 0%,
+ rgba(255, 94, 36, 0.4) 50%,
+ transparent 100%
+ );
+ margin: 0 auto;
+ max-width: 60%;
+}
+
+/* ── Comparison table premium ── */
+.hml-comparison-row {
+ position: relative;
+ transition: all 0.3s ease;
+}
+
+.hml-comparison-row:hover {
+ background: rgba(234, 88, 12, 0.02);
+}
+
+.hml-comparison-row::before {
+ content: '';
+ position: absolute;
+ left: 0;
+ top: 0;
+ bottom: 0;
+ width: 2px;
+ background: var(--color-accent);
+ transform: scaleY(0);
+ transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hml-comparison-row:hover::before {
+ transform: scaleY(1);
+}
+
+/* ── Stats card count-up glow ── */
+.hml-stat-val-counting {
+ animation: countGlow 2s ease-in-out;
+}
+
+@keyframes countGlow {
+ 0% { text-shadow: 0 0 0 transparent; }
+ 50% { text-shadow: 0 0 20px rgba(255, 94, 36, 0.3); }
+ 100% { text-shadow: 0 0 0 transparent; }
+}
+
+/* ── Responsive refinements ── */
+@media (max-width: 768px) {
+ .hero-float-shape {
+ opacity: 0.06;
+ }
+
+ .pipeline-card {
+ min-width: 320px;
+ width: 320px;
+ }
+}

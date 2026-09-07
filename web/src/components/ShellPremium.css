@@ -1,0 +1,246 @@
+/* Drishti v0.1 — premium Shell styles | 02-Sep-2026 */
+
+/* ── Header ────────────────────────────────────────────── */
+.shell-header {
+ position: relative;
+}
+
+/* Animated gradient line at header bottom */
+.shell-header-line {
+ position: absolute;
+ bottom: -1px;
+ left: 0;
+ right: 0;
+ height: 2px;
+ background: linear-gradient(
+ 90deg,
+ transparent 0%,
+ rgba(255, 94, 36, 0) 15%,
+ rgba(255, 94, 36, 0.4) 35%,
+ rgba(255, 138, 92, 0.5) 50%,
+ rgba(255, 94, 36, 0.4) 65%,
+ rgba(255, 94, 36, 0) 85%,
+ transparent 100%
+ );
+ background-size: 200% 100%;
+ animation: shell-gradient-flow 4s ease-in-out infinite;
+ pointer-events: none;
+}
+
+@keyframes shell-gradient-flow {
+ 0%,
+ 100% {
+ background-position: 100% 0;
+ }
+ 50% {
+ background-position: 0% 0;
+ }
+}
+
+/* Logo glow */
+.shell-logo-glow {
+ position: absolute;
+ inset: -8px;
+ border-radius: 12px;
+ background: radial-gradient(circle, rgba(255, 94, 36, 0.2) 0%, transparent 70%);
+ opacity: 0;
+ transition: opacity 0.3s ease;
+ pointer-events: none;
+}
+
+.shell-header:hover .shell-logo-glow {
+ opacity: 1;
+}
+
+/* ── Top Nav Links ─────────────────────────────────────── */
+.shell-top-nav-link {
+ position: relative;
+ border-radius: 6px;
+}
+
+/* Sliding pill indicator for top nav */
+.shell-nav-pill {
+ position: absolute;
+ inset: -2px -4px;
+ border-radius: 8px;
+ background: rgba(255, 94, 36, 0.1);
+ border: 1px solid rgba(255, 94, 36, 0.15);
+ pointer-events: none;
+ z-index: -1;
+}
+
+/* ── Sidebar ───────────────────────────────────────────── */
+.shell-sidebar {
+ background: rgba(255, 255, 255, 0.85);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border-right: 1px solid rgba(207, 224, 240, 0.8);
+}
+
+.shell-sidebar-link {
+ border-radius: 8px;
+}
+
+.shell-sidebar-link:hover {
+ border-color: rgba(207, 224, 240, 0.8);
+}
+
+/* ── Mobile Drawer ─────────────────────────────────────── */
+.shell-mobile-drawer {
+ backdrop-filter: blur(20px) saturate(180%);
+ -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ── Avatar Button ─────────────────────────────────────── */
+.shell-avatar-btn {
+ position: relative;
+ overflow: hidden;
+}
+
+.shell-avatar-glow {
+ position: absolute;
+ inset: -4px;
+ border-radius: 50%;
+ background: radial-gradient(circle, rgba(255, 94, 36, 0.2) 0%, transparent 70%);
+ opacity: 0;
+ transition: opacity 0.3s ease;
+ pointer-events: none;
+}
+
+.shell-avatar-btn:hover .shell-avatar-glow {
+ opacity: 1;
+}
+
+/* ── User Menu ─────────────────────────────────────────── */
+.shell-user-menu {
+ border-radius: 12px;
+ border: 1px solid rgba(207, 224, 240, 0.8);
+ background: rgba(255, 255, 255, 0.95);
+ backdrop-filter: blur(20px) saturate(180%);
+ -webkit-backdrop-filter: blur(20px) saturate(180%);
+ box-shadow:
+ 0 16px 48px rgba(0, 0, 0, 0.08),
+ 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+ overflow: hidden;
+}
+
+.shell-user-menu-header {
+ background: rgba(255, 255, 255, 0.5);
+ }
+
+.shell-user-menu-item {
+ border-radius: 6px;
+ transition: all 0.15s ease;
+}
+
+/* ── Reduced Motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+ .shell-header-line {
+ animation: none !important;
+ background-position: 0% 0;
+ }
+}
+
+
+/* ── Premium Sidebar Enhancements ─────────────────────── */
+.shell-sidebar {
+ position: relative;
+}
+
+/* Sidebar link with premium hover slide */
+.shell-sidebar-link {
+ position: relative;
+ border-radius: 8px;
+ overflow: hidden;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shell-sidebar-link::before {
+ content: '';
+ position: absolute;
+ left: 0;
+ top: 50%;
+ transform: translateY(-50%) scaleY(0);
+ width: 3px;
+ height: 70%;
+ background: #ff5e24;
+ border-radius: 0 3px 3px 0;
+ transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shell-sidebar-link:hover::before {
+ transform: translateY(-50%) scaleY(1);
+}
+
+.shell-sidebar-link:hover {
+ background: rgba(255, 94, 36, 0.04);
+ border-color: rgba(255, 94, 36, 0.1);
+ transform: translateX(2px);
+}
+
+.shell-sidebar-link.active {
+ background: rgba(255, 94, 36, 0.08);
+ border-color: rgba(255, 94, 36, 0.2);
+}
+
+.shell-sidebar-link.active::before {
+ transform: translateY(-50%) scaleY(1);
+}
+
+/* Sidebar icon hover animation */
+.shell-sidebar-link:hover .shell-sidebar-icon {
+ transform: scale(1.1);
+ color: #ff5e24;
+}
+
+.shell-sidebar-icon {
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar active indicator dot pulse */
+.shell-sidebar-active-dot {
+ animation: sidebar-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sidebar-dot-pulse {
+ 0%, 100% { opacity: 1; transform: scale(1); }
+ 50% { opacity: 0.7; transform: scale(0.9); }
+}
+
+/* ── Premium Scrollbar for Sidebar ─────────────────────── */
+.shell-sidebar::-webkit-scrollbar {
+ width: 6px;
+}
+
+.shell-sidebar::-webkit-scrollbar-track {
+ background: transparent;
+}
+
+.shell-sidebar::-webkit-scrollbar-thumb {
+ background: rgba(207, 224, 240, 0.6);
+ border-radius: 9999px;
+ border: 2px solid transparent;
+ background-clip: padding-box;
+}
+
+.shell-sidebar::-webkit-scrollbar-thumb:hover {
+ background: rgba(207, 224, 240, 0.9);
+ border: 2px solid transparent;
+ background-clip: padding-box;
+}
+
+/* ── Reduced Motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+ .shell-header-line {
+ animation: none !important;
+ background-position: 0% 0;
+ }
+
+ .shell-sidebar-link:hover {
+ transform: none;
+ }
+
+ .shell-sidebar-link:hover .shell-sidebar-icon {
+ transform: none;
+ }
+}

@@ -1,0 +1,689 @@
+/* ============================================================
+ Drishti — Premium Dashboard CSS | 2026-09-07
+ Dark atmospheric theme with layered depth, glass-morphism,
+ animated metrics, sparklines, and live activity feed.
+ ============================================================ */
+
+/* ---- Ambient depth layers ---- */
+.dash-atmos {
+ position: relative;
+ isolation: isolate;
+}
+
+/* Faint radial bloom from top-center */
+.dash-atmos::before {
+ content: "";
+ position: absolute;
+ top: -10%;
+ left: 50%;
+ width: min(1100px, 95%);
+ height: 420px;
+ transform: translateX(-50%);
+ pointer-events: none;
+ z-index: 0;
+ background: radial-gradient(
+ 60% 100% at 50% 0%,
+ rgba(255, 94, 36, 0.06) 0%,
+ rgba(56, 198, 244, 0.025) 40%,
+ transparent 72%
+ );
+}
+
+/* Dot grid + radial fade — depth canvas */
+.dash-atmos::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ z-index: 0;
+ background-image:
+ radial-gradient(rgba(56, 198, 244, 0.07) 1px, transparent 1px);
+ background-size: 32px 32px;
+ -webkit-mask-image: radial-gradient(110% 80% at 50% 10%, #000 0%, transparent 68%);
+ mask-image: radial-gradient(110% 80% at 50% 10%, #000 0%, transparent 68%);
+}
+
+/* ---- Glass-morphism card ---- */
+.dash-glass-card {
+ position: relative;
+ border-radius: var(--radius-card, 14px);
+ background: rgba(255, 255, 255, 0.025);
+ backdrop-filter: blur(24px) saturate(140%);
+ -webkit-backdrop-filter: blur(24px) saturate(140%);
+ border: 1px solid rgba(255, 255, 255, 0.07);
+ box-shadow:
+ inset 0 1px 0 rgba(255, 255, 255, 0.04),
+ 0 8px 32px rgba(0, 0, 0, 0.14);
+ transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+ overflow: hidden;
+}
+
+.dash-glass-card::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ background: radial-gradient(
+ circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+ rgba(255, 94, 36, 0.05) 0%,
+ transparent 55%
+ );
+ opacity: 0;
+ transition: opacity 0.5s ease;
+ pointer-events: none;
+ z-index: 0;
+}
+
+.dash-glass-card:hover::before {
+ opacity: 1;
+}
+
+.dash-glass-card:hover {
+ border-color: rgba(255, 255, 255, 0.14);
+ box-shadow:
+ inset 0 1px 0 rgba(255, 255, 255, 0.06),
+ 0 16px 48px rgba(0, 0, 0, 0.18),
+ 0 0 0 1px rgba(255, 94, 36, 0.08);
+ transform: translateY(-2px);
+}
+
+/* ---- Entrance animation ---- */
+.dash-enter {
+ opacity: 0;
+ transform: translateY(20px);
+ animation: dash-enter-in 0.65s ease-out forwards;
+}
+
+@keyframes dash-enter-in {
+ from {
+ opacity: 0;
+ transform: translateY(20px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+/* ---- Asymmetric dashboard grid ---- */
+.dash-grid-hero {
+ display: grid;
+ grid-template-columns: 1.25fr 1fr;
+ gap: 1.5rem;
+ align-items: start;
+}
+
+.dash-grid-hero__main {
+ min-width: 0;
+}
+
+.dash-grid-hero__side {
+ display: flex;
+ flex-direction: column;
+ gap: 1rem;
+}
+
+/* ---- Stat metric cards row ---- */
+.dash-metrics-row {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 1rem;
+}
+
+/* ---- Metric card ---- */
+.metric-card {
+ position: relative;
+ border-radius: 14px;
+ background: rgba(255, 255, 255, 0.025);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border: 1px solid rgba(255, 255, 255, 0.07);
+ padding: 1.25rem 1.25rem 1rem;
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+ overflow: hidden;
+}
+
+.metric-card__rule {
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ display: block;
+ opacity: 0;
+ transition: opacity 0.4s ease;
+}
+
+.metric-card:hover .metric-card__rule {
+ opacity: 1;
+}
+
+.metric-card:hover {
+ border-color: rgba(255, 255, 255, 0.14);
+ transform: translateY(-3px);
+ box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+.metric-card__body {
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+}
+
+.metric-card__icon {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 2.25rem;
+ height: 2.25rem;
+ border-radius: 8px;
+ flex-shrink: 0;
+}
+
+.metric-card__value-group {
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
+}
+
+.metric-card__value {
+ font-size: 1.75rem;
+ font-weight: 700;
+ letter-spacing: -0.03em;
+ line-height: 1.1;
+ color: #ffffff;
+}
+
+.metric-card__trend {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.25rem;
+ font-size: 0.7rem;
+ font-weight: 700;
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ margin-top: 0.25rem;
+ letter-spacing: 0.04em;
+}
+
+.metric-card__trend-arrow {
+ width: 12px;
+ height: 12px;
+}
+
+.metric-card__spark {
+ margin-left: auto;
+ flex-shrink: 0;
+ opacity: 0.85;
+}
+
+.metric-card__label {
+ margin-top: 0.75rem;
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.68rem;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- Threat level gauge panel ---- */
+.tlg-wrap {
+ position: relative;
+ display: inline-flex;
+}
+
+.tlg-center {
+ position: absolute;
+ inset: 0;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+}
+
+.tlg-value {
+ font-variant-numeric: tabular-nums;
+}
+
+/* ---- Severity breakdown section ---- */
+.dash-severity-wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 0.75rem;
+}
+
+.dash-severity-row {
+ position: relative;
+}
+
+.dash-severity-label-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ margin-bottom: 0.35rem;
+}
+
+.dash-severity-label {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.7rem;
+ font-weight: 700;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: rgba(255, 255, 255, 0.55);
+}
+
+.dash-severity-value {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.75rem;
+ font-weight: 800;
+ color: #ffffff;
+}
+
+.dash-severity-track {
+ position: relative;
+ height: 28px;
+ background: rgba(255, 255, 255, 0.03);
+ border: 1px solid rgba(255, 255, 255, 0.05);
+ border-radius: 8px;
+ overflow: hidden;
+}
+
+.dash-severity-fill {
+ height: 100%;
+ border-radius: 6px;
+ position: relative;
+ overflow: hidden;
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dash-severity-fill::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(
+ 90deg,
+ transparent 0%,
+ rgba(255, 255, 255, 0.15) 50%,
+ transparent 100%
+ );
+ background-size: 200% 100%;
+ animation: dash-shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes dash-shimmer {
+ 0% { background-position: 200% 0; }
+ 100% { background-position: -200% 0; }
+}
+
+/* ---- Zone cards grid ---- */
+.dash-zone-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+ gap: 0.75rem;
+}
+
+/* Re-use existing .zone-card but override hover for dark */
+.zone-card {
+ position: relative;
+ overflow: hidden;
+ border-radius: 14px;
+ background: rgba(255, 255, 255, 0.03);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border: 1px solid rgba(255, 255, 255, 0.07);
+ box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone-card:hover {
+ transform: translateY(-4px);
+ border-color: rgba(255, 255, 255, 0.16);
+ box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 94, 36, 0.06);
+}
+
+/* ---- Ranked routes list ---- */
+.dash-routes-list {
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+}
+
+.route-row {
+ position: relative;
+ display: grid;
+ grid-template-columns: 2fr 1fr 1fr 1fr;
+ align-items: center;
+ gap: 1rem;
+ padding: 1rem 1.25rem;
+ background: rgba(255, 255, 255, 0.02);
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ border-radius: 12px;
+ cursor: default;
+ transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+ overflow: hidden;
+}
+
+.route-row::before {
+ content: "";
+ position: absolute;
+ left: 0;
+ top: 0;
+ bottom: 0;
+ width: 3px;
+ background: linear-gradient(180deg, transparent, var(--route-color, #ff5e24), transparent);
+ transform: scaleY(0);
+ transition: transform 0.3s ease;
+}
+
+.route-row:hover::before {
+ transform: scaleY(1);
+}
+
+.route-row:hover {
+ background: rgba(255, 94, 36, 0.04);
+ border-color: rgba(255, 94, 36, 0.15);
+ transform: translateX(4px);
+ box-shadow: 0 0 24px rgba(255, 94, 36, 0.06);
+}
+
+/* ---- Active monitoring state ---- */
+.no-vuln-glow {
+ animation: dash-soft-pulse 3s ease-in-out infinite;
+}
+
+@keyframes dash-soft-pulse {
+ 0%, 100% { opacity: 0.5; }
+ 50% { opacity: 1; }
+}
+
+.dash-live-ring {
+ box-shadow:
+ 0 0 28px rgba(46, 194, 126, 0.4),
+ inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Live pulse dot (global) ---- */
+.dash-pulse-dot {
+ display: inline-block;
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: #ef4655;
+ box-shadow: 0 0 8px rgba(239, 70, 85, 0.7);
+ animation: dash-pulse-dot 2s ease-in-out infinite;
+ position: relative;
+}
+
+.dash-pulse-dot::before {
+ content: "";
+ position: absolute;
+ inset: -4px;
+ border-radius: 50%;
+ background: inherit;
+ opacity: 0.4;
+ animation: dash-pulse-ping 2s ease-out infinite;
+}
+
+@keyframes dash-pulse-dot {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: 0.4; }
+}
+
+@keyframes dash-pulse-ping {
+ 0% { transform: scale(1); opacity: 0.5; }
+ 100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* ---- Scanline on hero gauge panel ---- */
+.dash-scanline::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background: repeating-linear-gradient(
+ 0deg,
+ transparent,
+ transparent 2px,
+ rgba(0, 0, 0, 0.012) 2px,
+ rgba(0, 0, 0, 0.012) 4px
+ );
+ z-index: 2;
+ border-radius: inherit;
+}
+
+/* ---- Danger flash border ---- */
+.dash-critical-flash {
+ animation: dash-critical-border 2.5s ease-in-out infinite;
+}
+
+@keyframes dash-critical-border {
+ 0%, 100% { border-color: rgba(239, 70, 85, 0.25); }
+ 50% { border-color: rgba(239, 70, 85, 0.6); }
+}
+
+/* ---- Scroll reveal ---- */
+.dash-reveal {
+ opacity: 0;
+ transform: translateY(24px);
+ transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dash-reveal.visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+
+/* ---- Section glow divider ---- */
+.dash-divider {
+ height: 1px;
+ border: none;
+ background: linear-gradient(90deg, transparent, rgba(255, 94, 36, 0.2), transparent);
+ margin: 0;
+}
+
+/* ============================================================
+ ACTIVITY FEED — live-looking entries with pulse dot
+ ============================================================ */
+.activity-feed {
+ position: relative;
+}
+
+.activity-feed__header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 0.85rem;
+}
+
+.activity-feed__title-row {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+}
+
+.activity-feed__live-dot {
+ display: inline-block;
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
+ background: #ef4655;
+ box-shadow: 0 0 8px rgba(239, 70, 85, 0.7);
+ animation: dash-pulse-dot 2s ease-in-out infinite;
+}
+
+.activity-feed__title {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.7rem;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: rgba(255, 255, 255, 0.6);
+}
+
+.activity-feed__count {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.65rem;
+ font-weight: 700;
+ letter-spacing: 0.06em;
+ color: rgba(255, 255, 255, 0.3);
+}
+
+.activity-feed__list {
+ display: flex;
+ flex-direction: column;
+ gap: 0.4rem;
+ max-height: 360px;
+ overflow-y: auto;
+ scrollbar-width: thin;
+ scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+.activity-feed__item {
+ display: flex;
+ align-items: flex-start;
+ gap: 0.6rem;
+ padding: 0.65rem 0.75rem;
+ border-radius: 10px;
+ backdrop-filter: blur(8px);
+ transition: background 0.2s ease;
+}
+
+.activity-feed__item:hover {
+ background: rgba(255, 255, 255, 0.04);
+}
+
+.activity-feed__dot {
+ position: relative;
+ flex-shrink: 0;
+ width: 7px;
+ height: 7px;
+ border-radius: 50%;
+ margin-top: 0.3rem;
+}
+
+.activity-feed__dot-ping {
+ position: absolute;
+ inset: -4px;
+ border-radius: 50%;
+ opacity: 0.35;
+ animation: dash-pulse-ping 2s ease-out infinite;
+}
+
+.activity-feed__content {
+ flex: 1;
+ min-width: 0;
+}
+
+.activity-feed__row-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 0.5rem;
+}
+
+.activity-feed__title-text {
+ font-size: 0.78rem;
+ font-weight: 600;
+ color: rgba(255, 255, 255, 0.85);
+ line-height: 1.3;
+}
+
+.activity-feed__icon {
+ flex-shrink: 0;
+}
+
+.activity-feed__detail {
+ font-size: 0.72rem;
+ color: rgba(255, 255, 255, 0.45);
+ margin-top: 0.15rem;
+ line-height: 1.4;
+}
+
+.activity-feed__time {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.6rem;
+ font-weight: 600;
+ letter-spacing: 0.06em;
+ color: rgba(255, 255, 255, 0.28);
+ margin-top: 0.2rem;
+ display: block;
+}
+
+.activity-feed__empty {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 0.5rem;
+ padding: 1.5rem;
+ color: rgba(255, 255, 255, 0.3);
+ font-size: 0.8rem;
+}
+
+/* ============================================================
+ BOTTOM SECTION GRID (severity + zones side by side)
+ ============================================================ */
+.dash-grid-cols-2 {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1.25rem;
+}
+
+/* ============================================================
+ RESPONSIVE
+ ============================================================ */
+@media (max-width: 1024px) {
+ .dash-grid-hero {
+ grid-template-columns: 1fr;
+ }
+ .dash-metrics-row {
+ grid-template-columns: repeat(3, 1fr);
+ }
+ .route-row {
+ grid-template-columns: 1.5fr 1fr 1fr;
+ }
+ .route-row .route-exposure-col {
+ display: none;
+ }
+}
+
+@media (max-width: 768px) {
+ .dash-metrics-row {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .dash-grid-cols-2 {
+ grid-template-columns: 1fr;
+ }
+ .route-row {
+ grid-template-columns: 1.5fr 1fr;
+ }
+ .route-row .route-hops-col,
+ .route-row .route-exposure-col {
+ display: none;
+ }
+}
+
+@media (max-width: 480px) {
+ .dash-metrics-row {
+ grid-template-columns: 1fr;
+ }
+}
+
+/* ============================================================
+ PREFERS-REDUCED-MOTION
+ ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+ .dash-glass-card,
+ .dash-enter,
+ .dash-reveal,
+ .metric-card,
+ .zone-card,
+ .route-row {
+ transition: none !important;
+ animation-duration: 0.01ms !important;
+ animation-iteration-count: 1 !important;
+ }
+
+ .dash-severity-fill::after {
+ animation: none;
+ }
+}

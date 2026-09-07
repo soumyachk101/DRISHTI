@@ -1,0 +1,463 @@
+/* ============================================================
+ Drishti — Premium Graph CSS | 2026-09-07
+ Dark atmospheric attack graph with glowing threat nodes,
+ animated particle flows on edges, glass-morphism controls,
+ and a premium animated legend.
+ ============================================================ */
+
+/* ---- Attack map container — deep space atmosphere ---- */
+.attack-map-container {
+ position: relative;
+ overflow: hidden;
+ background: radial-gradient(ellipse at 30% 20%, #111827 0%, #0a0f1c 55%, #060a14 100%);
+ border-radius: 16px;
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ box-shadow:
+ 0 0 80px rgba(255, 94, 36, 0.06),
+ 0 0 160px rgba(56, 198, 244, 0.03),
+ inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Dot grid background */
+.attack-map-container::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ z-index: 0;
+ background-image:
+ radial-gradient(circle, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+ background-size: 28px 28px;
+ -webkit-mask-image: radial-gradient(90% 70% at 50% 30%, #000 0%, transparent 70%);
+ mask-image: radial-gradient(90% 70% at 50% 30%, #000 0%, transparent 70%);
+}
+
+/* Vignette for depth */
+.attack-map-container::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ z-index: 1;
+ background: radial-gradient(ellipse at center, transparent 35%, rgba(6, 10, 20, 0.55) 100%);
+}
+
+/* ---- Glass card (shared) ---- */
+.glass-card {
+ backdrop-filter: blur(20px) saturate(160%);
+ -webkit-backdrop-filter: blur(20px) saturate(160%);
+ background: rgba(10, 15, 28, 0.78);
+ border: 1px solid rgba(255, 255, 255, 0.08);
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-card-sm {
+ backdrop-filter: blur(12px) saturate(140%);
+ -webkit-backdrop-filter: blur(12px) saturate(140%);
+ background: rgba(10, 15, 28, 0.7);
+ border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ---- Animated particle flows on edges ---- */
+.edge-flow-critical {
+ stroke-dasharray: 8 4;
+ animation: dash-flow 0.7s linear infinite;
+ filter: drop-shadow(0 0 3px rgba(239, 70, 85, 0.5));
+}
+
+.edge-flow-high {
+ stroke-dasharray: 7 3;
+ animation: dash-flow 0.85s linear infinite;
+ filter: drop-shadow(0 0 3px rgba(240, 102, 60, 0.4));
+}
+
+.edge-flow-medium {
+ stroke-dasharray: 6 3;
+ animation: dash-flow 1.1s linear infinite;
+ filter: drop-shadow(0 0 2px rgba(245, 158, 66, 0.35));
+}
+
+.edge-flow-default {
+ stroke-dasharray: 5 4;
+ animation: dash-flow 1.5s linear infinite;
+ opacity: 0.55;
+}
+
+@keyframes dash-flow {
+ to { stroke-dashoffset: -20; }
+}
+
+/* ---- Node glow animations ---- */
+.node-glow-critical {
+ animation: node-critical-pulse 1.4s ease-in-out infinite;
+}
+
+.node-glow-high {
+ animation: node-high-pulse 1.7s ease-in-out infinite;
+}
+
+.node-glow-medium {
+ animation: node-medium-pulse 2.2s ease-in-out infinite;
+}
+
+.node-glow-safe {
+ animation: node-safe-glow 3s ease-in-out infinite;
+}
+
+@keyframes node-critical-pulse {
+ 0%, 100% { filter: drop-shadow(0 0 5px rgba(239,70,85,0.7)) brightness(1); }
+ 50% { filter: drop-shadow(0 0 16px rgba(239,70,85,0.95)) brightness(1.08); }
+}
+
+@keyframes node-high-pulse {
+ 0%, 100% { filter: drop-shadow(0 0 4px rgba(240,102,60,0.55)) brightness(1); }
+ 50% { filter: drop-shadow(0 0 12px rgba(240,102,60,0.8)) brightness(1.05); }
+}
+
+@keyframes node-medium-pulse {
+ 0%, 100% { filter: drop-shadow(0 0 3px rgba(245,158,66,0.4)) brightness(1); }
+ 50% { filter: drop-shadow(0 0 10px rgba(245,158,66,0.65)) brightness(1.03); }
+}
+
+@keyframes node-safe-glow {
+ 0%, 100% { filter: drop-shadow(0 0 2px rgba(46,194,126,0.3)); }
+ 50% { filter: drop-shadow(0 0 6px rgba(46,194,126,0.5)); }
+}
+
+/* ---- Graph legend — animated threat indicators ---- */
+.graph-legend {
+ position: relative;
+ border-radius: 14px;
+ backdrop-filter: blur(20px) saturate(160%);
+ -webkit-backdrop-filter: blur(20px) saturate(160%);
+ background: rgba(10, 15, 28, 0.78);
+ border: 1px solid rgba(255, 255, 255, 0.08);
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+ padding: 0.9rem 1rem;
+ overflow: hidden;
+}
+
+.graph-legend__title {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.68rem;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: rgba(255, 255, 255, 0.45);
+ margin-bottom: 0.7rem;
+}
+
+.graph-legend__list {
+ display: flex;
+ flex-direction: column;
+ gap: 0.45rem;
+}
+
+.graph-legend__item {
+ display: flex;
+ align-items: center;
+ gap: 0.6rem;
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.7rem;
+ color: rgba(255, 255, 255, 0.65);
+ letter-spacing: 0.03em;
+}
+
+.graph-legend__dot-wrap {
+ position: relative;
+ width: 10px;
+ height: 10px;
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+
+.graph-legend__dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 3px;
+}
+
+.graph-legend__dot-ping {
+ position: absolute;
+ inset: -4px;
+ border-radius: 50%;
+ opacity: 0;
+ animation: legend-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes legend-ping {
+ 0% { transform: scale(0.6); opacity: 0.5; }
+ 75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+.graph-legend__dot--safe .graph-legend__dot-ping { background: rgba(46, 194, 126, 0.35); }
+.graph-legend__dot--low .graph-legend__dot-ping { background: rgba(229, 196, 83, 0.35); }
+.graph-legend__dot--medium .graph-legend__dot-ping { background: rgba(245, 158, 66, 0.35); }
+.graph-legend__dot--high .graph-legend__dot-ping { background: rgba(240, 102, 60, 0.35); }
+.graph-legend__dot--critical .graph-legend__dot-ping { background: rgba(239, 70, 85, 0.4); }
+
+/* Stagger pings */
+.graph-legend__item:nth-child(1) .graph-legend__dot-ping { animation-delay: 0s; }
+.graph-legend__item:nth-child(2) .graph-legend__dot-ping { animation-delay: 0.4s; }
+.graph-legend__item:nth-child(3) .graph-legend__dot-ping { animation-delay: 0.8s; }
+.graph-legend__item:nth-child(4) .graph-legend__dot-ping { animation-delay: 1.2s; }
+.graph-legend__item:nth-child(5) .graph-legend__dot-ping { animation-delay: 1.6s; }
+
+/* ---- Glass tooltip (on node hover) ---- */
+.graph-tooltip {
+ position: absolute;
+ z-index: 40;
+ border-radius: 14px;
+ backdrop-filter: blur(24px) saturate(160%);
+ -webkit-backdrop-filter: blur(24px) saturate(160%);
+ background: rgba(10, 15, 28, 0.92);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ box-shadow:
+ 0 12px 40px rgba(0, 0, 0, 0.4),
+ 0 0 0 1px rgba(255, 255, 255, 0.04),
+ inset 0 1px 0 rgba(255, 255, 255, 0.05);
+ padding: 1rem 1.1rem;
+ pointer-events: none;
+ min-width: 200px;
+ max-width: 260px;
+ animation: graph-tooltip-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes graph-tooltip-in {
+ from { opacity: 0; transform: translateY(6px) scale(0.96); }
+ to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.graph-tooltip__row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 1rem;
+ padding: 0.25rem 0;
+}
+
+.graph-tooltip__key {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.62rem;
+ font-weight: 700;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ color: rgba(255, 255, 255, 0.38);
+}
+
+.graph-tooltip__val {
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.72rem;
+ font-weight: 700;
+ color: rgba(255, 255, 255, 0.9);
+ text-align: right;
+}
+
+.graph-tooltip__divider {
+ height: 1px;
+ background: rgba(255, 255, 255, 0.06);
+ margin: 0.35rem 0;
+}
+
+/* ---- Control cluster glass ---- */
+.graph-controls {
+ display: flex;
+ flex-direction: column;
+ gap: 0.6rem;
+ align-items: flex-end;
+}
+
+.graph-controls__btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.45rem;
+ padding: 0.45rem 0.85rem;
+ border-radius: 10px;
+ font-family: var(--font-mono, "JetBrains Mono", monospace);
+ font-size: 0.7rem;
+ font-weight: 700;
+ letter-spacing: 0.04em;
+ backdrop-filter: blur(20px) saturate(160%);
+ -webkit-backdrop-filter: blur(20px) saturate(160%);
+ background: rgba(10, 15, 28, 0.72);
+ border: 1px solid rgba(255, 255, 255, 0.08);
+ box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+ color: rgba(255, 255, 255, 0.65);
+ cursor: pointer;
+ transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.graph-controls__btn:hover {
+ border-color: rgba(255, 255, 255, 0.18);
+ background: rgba(10, 15, 28, 0.85);
+ color: #ffffff;
+ box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.graph-controls__btn--active {
+ border-color: rgba(255, 94, 36, 0.5);
+ background: rgba(255, 94, 36, 0.12);
+ color: #ff8a5c;
+ box-shadow: 0 0 24px rgba(255, 94, 36, 0.1);
+}
+
+.graph-controls__btn--danger {
+ border-color: rgba(239, 70, 85, 0.4);
+ background: rgba(239, 70, 85, 0.1);
+ color: #fb7185;
+}
+
+.graph-controls__btn--danger:hover {
+ background: rgba(239, 70, 85, 0.2);
+ box-shadow: 0 0 24px rgba(239, 70, 85, 0.12);
+}
+
+/* ---- Node entrance animation ---- */
+@keyframes graph-node-enter {
+ from {
+ opacity: 0;
+ transform: scale(0.6);
+ }
+ to {
+ opacity: 1;
+ transform: scale(1);
+ }
+}
+
+.graph-node-enter {
+ animation: graph-node-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- Blast radius highlight pulse ---- */
+.blast-pulse-premium {
+ animation: blast-premium 1.6s ease-out infinite;
+}
+
+@keyframes blast-premium {
+ 0% { box-shadow: 0 0 0 0 rgba(239, 70, 85, 0.55); }
+ 100% { box-shadow: 0 0 0 20px rgba(239, 70, 85, 0); }
+}
+
+/* ---- Graph node selected ring ---- */
+.graph-node-selected-ring {
+ animation: selected-glow-ring 2s ease-in-out infinite;
+}
+
+@keyframes selected-glow-ring {
+ 0%, 100% { box-shadow: 0 0 8px rgba(255, 94, 36, 0.45), 0 0 24px rgba(255, 94, 36, 0.15); }
+ 50% { box-shadow: 0 0 16px rgba(255, 94, 36, 0.7), 0 0 40px rgba(255, 94, 36, 0.25); }
+}
+
+/* ---- React Flow overrides for dark theme ---- */
+.react-flow__attribution {
+ background: transparent !important;
+ color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.react-flow__edge-path {
+ transition: opacity 150ms ease-out, stroke 150ms ease-out;
+}
+
+.react-flow__controls {
+ box-shadow: rgba(0, 0, 0, 0.3) 0px 7px 14px 0px !important;
+ border-radius: 10px !important;
+ overflow: hidden;
+ border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.react-flow__controls-button {
+ background-color: rgba(10, 15, 28, 0.85) !important;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+ fill: rgba(255, 255, 255, 0.55) !important;
+ transition: all 0.2s ease;
+ border-radius: 0 !important;
+}
+
+.react-flow__controls-button:hover {
+ background-color: rgba(15, 20, 35, 0.95) !important;
+ fill: #ffffff !important;
+}
+
+/* ============================================================
+ PREMIUM LOADING & SPINNER
+ ============================================================ */
+@keyframes premium-spin {
+ from { transform: rotate(0deg); }
+ to { transform: rotate(360deg); }
+}
+
+.premium-spinner {
+ width: 40px;
+ height: 40px;
+ border: 2px solid rgba(255, 255, 255, 0.08);
+ border-top-color: #ea580c;
+ border-radius: 50%;
+ animation: premium-spin 1s linear infinite;
+}
+
+/* ============================================================
+ NODE ENTRANCE STAGGER
+ ============================================================ */
+.stagger-grid > * {
+ opacity: 0;
+ animation: graph-node-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-grid > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 160ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 200ms; }
+.stagger-grid > *:nth-child(7) { animation-delay: 240ms; }
+.stagger-grid > *:nth-child(8) { animation-delay: 280ms; }
+.stagger-grid > *:nth-child(9) { animation-delay: 320ms; }
+.stagger-grid > *:nth-child(10) { animation-delay: 360ms; }
+.stagger-grid > *:nth-child(11) { animation-delay: 400ms; }
+.stagger-grid > *:nth-child(12) { animation-delay: 440ms; }
+
+/* ============================================================
+ RESPONSIVE
+ ============================================================ */
+@media (max-width: 768px) {
+ .graph-controls {
+ flex-direction: row;
+ flex-wrap: wrap;
+ justify-content: flex-end;
+ }
+ .graph-controls__btn {
+ font-size: 0.65rem;
+ padding: 0.35rem 0.7rem;
+ }
+ .graph-tooltip {
+ min-width: 160px;
+ max-width: 200px;
+ padding: 0.75rem 0.85rem;
+ }
+}
+
+/* ============================================================
+ REDUCED MOTION
+ ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+ .edge-flow-critical,
+ .edge-flow-high,
+ .edge-flow-medium,
+ .edge-flow-default,
+ .node-glow-critical,
+ .node-glow-high,
+ .node-glow-medium,
+ .node-glow-safe,
+ .blast-pulse-premium,
+ .graph-node-selected-ring,
+ .graph-legend__dot-ping {
+ animation-duration: 0.01ms !important;
+ animation-iteration-count: 1 !important;
+ }
+
+ .graph-tooltip {
+ animation: none;
+ }
+}

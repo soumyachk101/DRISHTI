@@ -1,0 +1,147 @@
+/* Drishti — LiveWatch Premium Enhancements | 07-Sep-2026 */
+
+/* ============================================================
+ LIVE STAT CARD
+ ============================================================ */
+.live-stat-card {
+ position: relative;
+ overflow: hidden;
+ transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.live-stat-card::before {
+ content: '';
+ position: absolute;
+ inset: -1px;
+ border-radius: inherit;
+ padding: 1px;
+ background: linear-gradient(135deg, rgba(255, 94, 36, 0.3), transparent 50%, rgba(56, 198, 244, 0.2));
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ opacity: 0;
+ transition: opacity 0.4s ease;
+ pointer-events: none;
+}
+.live-stat-card:hover::before {
+ opacity: 1;
+}
+.live-stat-card:hover {
+ transform: translateY(-4px) scale(1.02);
+ box-shadow:
+ 0 12px 32px rgba(0, 0, 0, 0.18),
+ 0 0 24px rgba(255, 94, 36, 0.15);
+}
+
+/* ============================================================
+ PREMIUM SECTION REVEAL
+ ============================================================ */
+.premium-section-reveal {
+ opacity: 0;
+ transform: translateY(24px);
+ transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.premium-section-reveal.is-visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+
+/* ============================================================
+ DEVICE CARD PREMIUM
+ ============================================================ */
+.device-card-premium {
+ position: relative;
+ padding: 1rem 1.25rem;
+ border-radius: 12px;
+ background: rgba(255, 255, 255, 0.03);
+ border: 1px solid rgba(255, 255, 255, 0.06);
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ overflow: hidden;
+}
+.device-card-premium::before {
+ content: '';
+ position: absolute;
+ left: 0;
+ top: 0;
+ bottom: 0;
+ width: 3px;
+ background: var(--device-accent, #6b7a94);
+ transform: scaleY(0);
+ transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ transform-origin: top;
+}
+.device-card-premium:hover::before {
+ transform: scaleY(1);
+}
+.device-card-premium:hover {
+ background: rgba(255, 255, 255, 0.05);
+ transform: translateX(4px);
+ box-shadow:
+ 0 4px 20px rgba(0, 0, 0, 0.1),
+ inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================
+ LIVE TICKER / MARQUEE
+ ============================================================ */
+.live-ticker-strip {
+ overflow: hidden;
+ white-space: nowrap;
+ position: relative;
+}
+.live-ticker-track {
+ display: inline-flex;
+ animation: ticker-scroll 30s linear infinite;
+}
+.live-ticker-track:hover {
+ animation-play-state: paused;
+}
+@keyframes ticker-scroll {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+ GLOW PULSE INDICATOR
+ ============================================================ */
+.glow-pulse {
+ position: relative;
+ display: inline-block;
+}
+.glow-pulse::after {
+ content: '';
+ position: absolute;
+ inset: -4px;
+ border-radius: 50%;
+ background: inherit;
+ opacity: 0.4;
+ animation: glow-pulse-ring 2s ease-out infinite;
+ pointer-events: none;
+}
+@keyframes glow-pulse-ring {
+ 0% { transform: scale(1); opacity: 0.4; }
+ 100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ============================================================
+ THREAT DETAIL PANEL
+ ============================================================ */
+.threat-detail-premium {
+ position: relative;
+ border-radius: 16px;
+ overflow: hidden;
+ background: linear-gradient(180deg, rgba(15, 17, 14, 0.95) 0%, rgba(15, 17, 14, 0.98) 100%);
+ border: 1px solid rgba(255, 255, 255, 0.08);
+ box-shadow:
+ 0 0 40px rgba(0, 0, 0, 0.2),
+ 0 0 80px rgba(255, 94, 36, 0.05);
+}
+.threat-detail-premium::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 3px;
+ background: linear-gradient(90deg, transparent, var(--threat-color, #ff5e24), transparent);
+ box-shadow: 0 1px 20px var(--threat-color, #ff5e24);
+}

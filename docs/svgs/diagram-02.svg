@@ -1,150 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="C2 Container Diagram: client, server, agent, data, and external service tiers with REST and WebSocket connections">
-  <rect width="1200" height="720" fill="#0a0a1a" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-label="C2 Container Diagram: four-tier architecture with client, API, service, data, and external service tiers">
+ <rect width="1200" height="880" fill="#0a0a1a" rx="8"/>
  <title>C2 — Container Diagram</title>
- <desc>Four-tier architecture: client tier (Web SPA, Chrome Extension) talks to server tier (FastAPI routers, services, models, auth) which reads from data tier (PostgreSQL, Redis) and calls external services (NVD, Telegram, LLM); edge tier agents ingest via REST</desc>
+ <desc>Four-tier architecture: client (Web SPA + Chrome Extension) connects over HTTPS to FastAPI routers, which delegate through the service and model layers to PostgreSQL/Redis and call out to NVD, Telegram, and the LLM provider</desc>
 
- <!-- Horizontal band dividers (light) -->
- <line x1="0" y1="0" x2="1200" y2="0" stroke="#38c6f4" stroke-width="1"/>
+ <!-- ===== CLIENT TIER ===== -->
+ <rect x="40" y="40" width="1120" height="160" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.3"/>
+ <text x="60" y="66" fill="#e94560" font-size="12" font-family="system-ui, sans-serif" font-weight="700">CLIENT — Client Tier</text>
+ <line x1="40" y1="72" x2="1160" y2="72" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
 
- <!-- CLIENT subgraph -->
- <rect x="20" y="20" width="260" height="200" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.25"/>
- <text x="40" y="44" fill="#e94560" font-size="11" font-family="system-ui, sans-serif" font-weight="700">CLIENT — Client Tier</text>
- <line x1="20" y1="50" x2="280" y2="50" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
+ <rect x="60" y="84" width="520" height="100" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="320" y="106" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">Web SPA</text>
+ <text x="320" y="124" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">React 18 · TypeScript · Vite 5 · ReactFlow · Recharts</text>
+ <text x="320" y="142" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">:5173</text>
 
- <rect x="40" y="60" width="220" height="68" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
- <text x="150" y="80" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🌐 Web SPA</text>
- <text x="150" y="98" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">React 18 · Vite 5</text>
- <text x="150" y="113" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">ReactFlow · Recharts</text>
+ <rect x="620" y="84" width="520" height="100" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="880" y="106" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">Chrome Extension</text>
+ <text x="880" y="124" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Manifest V3 · Service Worker</text>
+ <text x="880" y="142" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Block page + caching</text>
 
- <rect x="40" y="140" width="220" height="68" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="150" y="160" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🧩 Chrome Extension</text>
- <text x="150" y="178" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">MV3 · Service Worker</text>
- <text x="150" y="193" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Block page + caching</text>
+ <!-- Arrow: Client → API -->
+ <line x1="320" y1="200" x2="320" y2="280" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="320.0,280.0 316.0,274.0 324.0,274.0" fill="#38c6f4"/>
+ <rect x="326" y="256" width="90" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="371" y="268" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + JWT</text>
 
- <!-- SERVER subgraph -->
- <rect x="320" y="20" width="520" height="360" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.25"/>
- <text x="340" y="44" fill="#e94560" font-size="11" font-family="system-ui, sans-serif" font-weight="700">SERVER — FastAPI 0.115</text>
- <line x1="320" y1="50" x2="840" y2="50" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
+ <!-- ===== API TIER ===== -->
+ <rect x="40" y="280" width="1120" height="160" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.3"/>
+ <text x="60" y="306" fill="#e94560" font-size="12" font-family="system-ui, sans-serif" font-weight="700">API — FastAPI Tier (:8000)</text>
+ <line x1="40" y1="312" x2="1160" y2="312" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
 
- <rect x="340" y="58" width="480" height="50" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
- <text x="580" y="76" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">📡 16 REST Routers</text>
- <text x="580" y="94" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">api/v1/*.py + api/*.py</text>
+ <rect x="60" y="324" width="520" height="100" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="320" y="346" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">16 REST Routers</text>
+ <text x="320" y="364" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">health · auth · org · ingest · assets · findings</text>
+ <text x="320" y="382" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">graph · paths · ai · dashboard · report · live · netconfig · urltrust · scan · v1/</text>
 
- <rect x="340" y="116" width="480" height="50" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
- <text x="580" y="134" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">⚙️ 14 Service Modules</text>
- <text x="580" y="152" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">services/*.py</text>
+ <rect x="620" y="324" width="520" height="100" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="880" y="346" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">Middleware</text>
+ <text x="880" y="364" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">CORS · Rate-limit · JWT validate</text>
+ <text x="880" y="382" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">JWT: 15m access + 7d refresh · bcrypt</text>
 
- <rect x="340" y="174" width="230" height="50" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="455" y="192" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🗄️ 10 ORM Models</text>
- <text x="455" y="210" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">SQLAlchemy 2.0 + Alembic</text>
+ <!-- Arrow: API → Service -->
+ <line x1="320" y1="440" x2="320" y2="520" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="320.0,520.0 316.0,514.0 324.0,514.0" fill="#38c6f4"/>
+ <rect x="326" y="496" width="80" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="366" y="508" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">dispatch</text>
 
- <rect x="590" y="174" width="230" height="50" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="705" y="192" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔐 Auth Layer</text>
- <text x="705" y="210" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">JWT 15m/7d + bcrypt</text>
+ <!-- ===== SERVICE TIER ===== -->
+ <rect x="40" y="520" width="1120" height="180" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.3"/>
+ <text x="60" y="546" fill="#e94560" font-size="12" font-family="system-ui, sans-serif" font-weight="700">SERVICE — Service Layer</text>
+ <line x1="40" y1="552" x2="1160" y2="552" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
 
- <rect x="340" y="232" width="480" height="40" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="580" y="257" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🛡️ Core — Rate-limit · Errors · Deps</text>
+ <rect x="60" y="564" width="340" height="52" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="230" y="583" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">risk_engine · attack_paths · impact · recompute</text>
+ <text x="230" y="601" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">NetworkX DiGraph · Yen's k-shortest · Dollar pricing</text>
 
- <!-- AGENT subgraph -->
- <rect x="320" y="420" width="260" height="140" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5" opacity="0.35"/>
- <text x="340" y="444" fill="#38c6f4" font-size="11" font-family="system-ui, sans-serif" font-weight="700">AGENT — Edge Tier</text>
- <line x1="320" y1="450" x2="580" y2="450" stroke="#38c6f4" stroke-width="0.6" opacity="0.5"/>
+ <rect x="420" y="564" width="340" height="52" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="590" y="583" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">ingest · urltrust · deepscan · ai</text>
+ <text x="590" y="601" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Agent payloads · Heuristic+ML scoring · nmap · LLM chat</text>
 
- <rect x="340" y="460" width="220" height="80" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="450" y="480" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">drishti_watch.py</text>
- <text x="450" y="498" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Live daemon · DNS/conn/devices</text>
+ <rect x="780" y="564" width="380" height="52" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="970" y="583" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">telegram · rbac · billing · alerts · audit · live</text>
+ <text x="970" y="601" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Notifications · Permissions · Usage · Events · Real-time</text>
 
- <rect x="340" y="512" width="220" height="40" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="450" y="537" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">drishti_agent.py</text>
+ <!-- Arrow: Service → Data -->
+ <line x1="320" y1="700" x2="320" y2="740" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="320.0,740.0 316.0,734.0 324.0,734.0" fill="#38c6f4"/>
 
- <!-- DATA subgraph -->
- <rect x="620" y="420" width="360" height="140" rx="8" fill="#16213e" stroke="#f4d03f" stroke-width="1.5" opacity="0.25"/>
- <text x="640" y="444" fill="#f4d03f" font-size="11" font-family="system-ui, sans-serif" font-weight="700">DATA — Data Tier</text>
- <line x1="620" y1="450" x2="980" y2="450" stroke="#f4d03f" stroke-width="0.6" opacity="0.5"/>
+ <!-- ===== DATA TIER ===== -->
+ <rect x="40" y="740" width="1120" height="100" rx="8" fill="#16213e" stroke="#f4d03f" stroke-width="1.5" opacity="0.35"/>
+ <text x="60" y="764" fill="#f4d03f" font-size="12" font-family="system-ui, sans-serif" font-weight="700">DATA — Data Tier</text>
+ <line x1="40" y1="770" x2="1160" y2="770" stroke="#f4d03f" stroke-width="0.6" opacity="0.5"/>
 
- <rect x="640" y="460" width="160" height="80" rx="6" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
- <text x="720" y="480" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🗄️ SQLite / PostgreSQL</text>
- <text x="720" y="498" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">21 tables · Alembic</text>
+ <rect x="60" y="784" width="520" height="40" rx="6" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="320" y="809" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">PostgreSQL — SQLAlchemy 2.0 · Alembic migrations · 10 ORM models</text>
 
- <rect x="820" y="460" width="140" height="80" rx="6" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
- <text x="890" y="480" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">⚡ Redis</text>
- <text x="890" y="498" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Session · Rate-limit</text>
+ <rect x="620" y="784" width="520" height="40" rx="6" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="880" y="809" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">Redis — Session store · Rate-limit cache</text>
 
- <!-- EXTERNAL subgraph -->
- <rect x="920" y="20" width="260" height="200" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5" opacity="0.35"/>
- <text x="940" y="44" fill="#38c6f4" font-size="11" font-family="system-ui, sans-serif" font-weight="700">EXTERNAL — External Services</text>
- <line x1="920" y1="50" x2="1180" y2="50" stroke="#38c6f4" stroke-width="0.6" opacity="0.5"/>
+ <!-- ===== EXTERNAL SERVICES (right column) ===== -->
+ <rect x="1140" y="280" width="0" height="560" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="4,4"/>
 
- <rect x="940" y="58" width="220" height="54" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="1050" y="78" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">NVD API</text>
- <text x="1050" y="96" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">CVE enrichment</text>
+ <!-- NVD -->
+ <line x1="880" y1="590" x2="1100" y2="340" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
+ <polygon points="1100.0,340.0 1094.0,346.0 1092.0,338.0" fill="#f4d03f"/>
+ <rect x="1040" y="420" width="70" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="1075" y="432" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">CVE lookup</text>
 
- <rect x="940" y="120" width="220" height="54" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="1050" y="140" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">Telegram Bot API</text>
- <text x="1050" y="158" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Alert push</text>
+ <!-- Telegram -->
+ <line x1="970" y1="590" x2="1100" y2="400" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
+ <polygon points="1100.0,400.0 1094.0,406.0 1092.0,398.0" fill="#f4d03f"/>
+ <rect x="1040" y="464" width="80" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="1080" y="476" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">Alert push</text>
 
- <rect x="940" y="182" width="220" height="32" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
- <text x="1050" y="202" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">LLM Provider — AI remediation + chat</text>
+ <!-- LLM Provider -->
+ <line x1="1060" y1="590" x2="1100" y2="460" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
+ <polygon points="1100.0,460.0 1094.0,466.0 1092.0,458.0" fill="#f4d03f"/>
+ <rect x="1040" y="508" width="80" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="1080" y="520" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">AI calls</text>
 
- <!-- Solid arrows (request path) -->
+ <!-- External labels (right side) -->
+ <rect x="1100" y="320" width="96" height="28" rx="4" fill="#16213e" stroke="#38c6f4" stroke-width="1"/>
+ <text x="1148" y="338" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">NVD API</text>
 
- <!-- Web → Routers -->
- <line x1="260" y1="94" x2="318" y2="94" stroke="#38c6f4" stroke-width="1.5"/>
- <polygon points="318.0,94.0 312.0,98.0 312.0,90.0" fill="#38c6f4"/>
- <rect x="264" y="75" width="96" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="312" y="87" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + JWT</text>
+ <rect x="1100" y="380" width="96" height="28" rx="4" fill="#16213e" stroke="#38c6f4" stroke-width="1"/>
+ <text x="1148" y="398" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">Telegram</text>
 
- <!-- Ext → Routers -->
- <line x1="260" y1="174" x2="318" y2="174" stroke="#38c6f4" stroke-width="1.5"/>
- <polygon points="318.0,174.0 312.0,178.0 312.0,170.0" fill="#38c6f4"/>
- <rect x="264" y="155" width="100" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="314" y="167" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + Bearer</text>
-
- <!-- Agent → Routers -->
- <line x1="300" y1="500" x2="318" y2="272" stroke="#38c6f4" stroke-width="1.5"/>
- <polygon points="318.0,272.0 321.5,278.3 313.5,277.7" fill="#38c6f4"/>
- <rect x="303" y="360" width="80" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="343" y="372" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">ingest</text>
-
- <!-- Routers → Auth -->
- <line x1="580" y1="108" x2="580" y2="148" stroke="#aaa" stroke-width="1"/>
- <polygon points="580.0,148.0 576.0,142.0 584.0,142.0" fill="#888"/>
-
- <!-- Routers → Services -->
- <line x1="580" y1="166" x2="580" y2="200" stroke="#aaa" stroke-width="1"/>
- <polygon points="580.0,200.0 576.0,194.0 584.0,194.0" fill="#888"/>
-
- <!-- Services → Models -->
- <line x1="580" y1="252" x2="580" y2="272" stroke="#aaa" stroke-width="1"/>
- <polygon points="580.0,272.0 576.0,266.0 584.0,266.0" fill="#888"/>
-
- <!-- Models → DB -->
- <line x1="455" y1="224" x2="455" y2="458" stroke="#f4d03f" stroke-width="1"/>
- <polygon points="455.0,458.0 451.0,452.0 459.0,452.0" fill="#f4d03f"/>
- <rect x="420" y="310" width="90" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="465" y="322" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">SQLAlchemy ORM</text>
-
- <!-- Services → Redis -->
- <line x1="705" y1="224" x2="890" y2="458" stroke="#f4d03f" stroke-width="1" stroke-dasharray="4,3"/>
- <polygon points="890.0,458.0 883.1,455.8 889.4,450.8" fill="#888"/>
- <rect x="740" y="316" width="100" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="790" y="328" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">Session cache</text>
-
- <!-- Dashed arrows (external calls from services) -->
- <line x1="340" y1="166" x2="940" y2="80" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
- <polygon points="940.0,80.0 934.6,84.8 933.5,76.9" fill="#f4d03f"/>
- <rect x="640" y="108" width="90" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="685" y="120" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">CVE lookup</text>
-
- <line x1="340" y1="130" x2="940" y2="140" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
- <polygon points="940.0,140.0 933.9,143.9 934.1,135.9" fill="#f4d03f"/>
- <rect x="640" y="124" width="70" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="675" y="136" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">notify</text>
-
- <line x1="340" y1="186" x2="940" y2="198" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
- <polygon points="940.0,198.0 933.9,201.9 934.1,193.9" fill="#f4d03f"/>
- <rect x="640" y="176" width="70" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
- <text x="675" y="188" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">AI calls</text>
+ <rect x="1100" y="440" width="96" height="28" rx="4" fill="#16213e" stroke="#38c6f4" stroke-width="1"/>
+ <text x="1148" y="458" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">LLM Provider</text>
+ <text x="1148" y="470" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Groq / NVIDIA / Anthropic</text>
 
  </svg>

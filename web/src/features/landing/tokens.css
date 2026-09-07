@@ -1,0 +1,105 @@
+/* Drishti Token-Driven UI Foundations — Warm Alabaster & Ember Orange Smooth Palette */
+
+.hml {
+ /* Surfaces */
+ --color-surface-base: #f4f1ea;
+ --color-surface-raised: #ffffff;
+ --color-surface-elevated: #eae5dc;
+ --color-surface-dark: #0f110e;
+
+ /* Text & Ink Tokens */
+ --color-text-primary: #171916;
+ --color-text-secondary: #f2efe7;
+ --color-text-tertiary: #221f1a;
+ --color-text-inverse: #555951;
+ --color-text-muted: #6b7280;
+ --color-text-light: #ffffff;
+
+ /* Borders & Dividers */
+ --color-border-subtle: rgba(23, 25, 22, 0.06);
+ --color-border-default: rgba(23, 25, 22, 0.12);
+ --color-border-hover: rgba(23, 25, 22, 0.25);
+ --color-border-dark: #221f1a;
+
+ /* Signature Ember / Warm Terracotta Orange */
+ --color-accent: #ea580c;
+ --color-accent-hover: #c2410c;
+ --color-accent-soft: rgba(234, 88, 12, 0.08);
+ --color-accent-border: rgba(234, 88, 12, 0.25);
+ --color-focus: #ea580c;
+
+ --color-status-danger: #e11d48;
+ --color-status-danger-bg: rgba(225, 29, 72, 0.08);
+ --color-status-warning: #d97706;
+ --color-status-warning-bg: rgba(217, 119, 6, 0.08);
+ --color-status-success: #15803d;
+ --color-status-success-bg: rgba(21, 128, 61, 0.08);
+
+ /* Overlays */
+ --color-nav-veil: rgba(244, 241, 234, 0.94);
+
+ /* Typography (Manrope Primary + JetBrains Mono + Playfair Display) */
+ --font-family-primary: "Manrope", system-ui, sans-serif;
+ --font-family-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+ --font-family-display: "Playfair Display", "Georgia", serif;
+
+ /* Fluid Typography Scale */
+ --font-size-xs: clamp(0.6rem, 0.55rem + 0.25vw, 0.7rem);
+ --font-size-sm: clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
+ --font-size-md: clamp(0.8rem, 0.75rem + 0.25vw, 0.9rem);
+ --font-size-lg: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+ --font-size-xl: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+ --font-size-2xl: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+ --font-size-3xl: clamp(1.5rem, 1.3rem + 1vw, 2.2rem);
+ --font-size-4xl: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+ --font-size-display: clamp(2.5rem, 2rem + 3vw, 5.5rem);
+
+ /* Line Heights */
+ --line-height-tight: 1.1;
+ --line-height-snug: 1.25;
+ --line-height-normal: 1.5;
+ --line-height-relaxed: 1.7;
+
+ /* Letter Spacing */
+ --tracking-tight: -0.03em;
+ --tracking-normal: 0;
+ --tracking-wide: 0.04em;
+ --tracking-wider: 0.08em;
+ --tracking-widest: 0.15em;
+
+ /* Spacing Scale */
+ --space-1: 4px;
+ --space-2: 9px;
+ --space-3: 12px;
+ --space-4: 17px;
+ --space-5: 18px;
+ --space-6: 19px;
+ --space-7: 20px;
+ --space-8: 22px;
+ --space-9: 32px;
+ --space-10: 48px;
+
+ /* Radius */
+ --radius-sm: 6px;
+ --radius-card: 14px;
+ --radius-pill: 999px;
+
+ /* Motion */
+ --motion-duration-instant: 200ms;
+ --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+ --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+ /* Shadows */
+ --shadow-sm: 0 1px 3px rgba(23, 25, 22, 0.04);
+ --shadow-card: 0 4px 20px rgba(23, 25, 22, 0.05);
+ --shadow-lift: 0 16px 36px rgba(23, 25, 22, 0.08);
+ --shadow-accent: 0 4px 18px rgba(234, 88, 12, 0.25);
+ --shadow-glow: 0 0 40px rgba(234, 88, 12, 0.15);
+ --shadow-deep: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+
+ /* Z-Index */
+ --z-sticky: 100;
+ --z-overlay: 200;
+ --z-modal: 300;
+ --z-splash: 9999;
+}
