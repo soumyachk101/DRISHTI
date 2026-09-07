@@ -1,5 +1,6 @@
-<figure>
- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="C3 Backend Service Layer: 16 API routers feed 14 service modules which read/write through 10 ORM models">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="C3 Backend Service Layer: 16 API routers feed 14 service modules which read/write through 10 ORM models">
+  <rect width="1200" height="900" fill="#0a0a1a" rx="8"/>
  <title>C3 — Backend Service Layer</title>
  <desc>Three-layer architecture: API routers at the top (16 endpoints), service modules in the middle (14 services including risk engine, attack paths, AI, deepscan), and ORM models at the bottom (10 data models)</desc>
 
@@ -181,5 +182,3 @@
  <line x1="420" y1="338" x2="420" y2="338" stroke="#f4d03f" stroke-width="1" stroke-dasharray="3,3" opacity="0"/>
 
  </svg>
- <figcaption><strong>Figure 3.</strong> C3 Backend Service Layer — 16 API routers at the top dispatch to 14 service modules (risk engine, attack paths, impact scoring, AI, deepscan, etc.), which read and write through 10 SQLAlchemy ORM models.</figcaption>
-</figure>

@@ -1,5 +1,6 @@
-<figure>
- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="C2 Container Diagram: client, server, agent, data, and external service tiers with REST and WebSocket connections">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="C2 Container Diagram: client, server, agent, data, and external service tiers with REST and WebSocket connections">
+  <rect width="1200" height="720" fill="#0a0a1a" rx="8"/>
  <title>C2 — Container Diagram</title>
  <desc>Four-tier architecture: client tier (Web SPA, Chrome Extension) talks to server tier (FastAPI routers, services, models, auth) which reads from data tier (PostgreSQL, Redis) and calls external services (NVD, Telegram, LLM); edge tier agents ingest via REST</desc>
 
@@ -147,5 +148,3 @@
  <text x="675" y="188" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">AI calls</text>
 
  </svg>
- <figcaption><strong>Figure 2.</strong> C2 Container Diagram — four-tier architecture: client (Web SPA + Chrome Extension) connects over HTTPS to FastAPI routers, which delegate through the service and model layers to PostgreSQL/Redis and call out to NVD, Telegram, and the LLM provider.</figcaption>
-</figure>

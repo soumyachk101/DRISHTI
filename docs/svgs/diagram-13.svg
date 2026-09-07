@@ -1,119 +1,118 @@
-<figure>
-<figcaption><strong>Feature Map</strong> &mdash; Drishti organises capabilities into six groups: Visualize the graph, Analyse findings and trust scores, Act with remediation and AI chat, Detect new assets and threats, Alert stakeholders, and Manage the multi-tenant environment.</figcaption>
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" role="img" aria-label="Six feature groups (Visualize, Analyse, Act, Detect, Alert, Manage) linked as a horizontal flow with leaf features beneath each group.">
+  <rect width="1100" height="660" fill="#0a0a1a" rx="8"/>
 
 
 <!-- Flow arrows between groups -->
-<g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6">
+<g fill="none" stroke="#475569" stroke-width="1.5" opacity="0.6">
 <line x1="250" y1="210" x2="300" y2="210"/>
-<polygon points="292.0,214.0 300.0,210.0 292.0,206.0" fill="currentColor"/>
+<polygon points="292.0,214.0 300.0,210.0 292.0,206.0" fill="#e2e8f0"/>
 <line x1="500" y1="210" x2="550" y2="210"/>
-<polygon points="542.0,214.0 550.0,210.0 542.0,206.0" fill="currentColor"/>
+<polygon points="542.0,214.0 550.0,210.0 542.0,206.0" fill="#e2e8f0"/>
 <line x1="750" y1="210" x2="800" y2="210"/>
-<polygon points="792.0,214.0 800.0,210.0 792.0,206.0" fill="currentColor"/>
+<polygon points="792.0,214.0 800.0,210.0 792.0,206.0" fill="#e2e8f0"/>
 <line x1="1000" y1="210" x2="1040" y2="210"/>
-<polygon points="1032.0,214.0 1040.0,210.0 1032.0,206.0" fill="currentColor"/>
+<polygon points="1032.0,214.0 1040.0,210.0 1032.0,206.0" fill="#e2e8f0"/>
 </g>
 
 <!-- Group 1: Visualize -->
-<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="30" y="140" width="220" height="460" rx="8"/>
-<text x="140" y="165" text-anchor="middle" fill="currentColor" font="700 14px ui-sans-serif, system-ui, sans-serif">Visualize</text>
+<rect fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="30" y="140" width="220" height="460" rx="8"/>
+<text x="140" y="165" text-anchor="middle" fill="#e2e8f0" font="700 14px ui-sans-serif, system-ui, sans-serif">Visualize</text>
 
 <rect fill="none" stroke="#38c6f4" stroke-width="1.5" x="50" y="190" width="180" height="90" rx="6"/>
-<text x="140" y="215" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Dashboard</text>
-<text x="140" y="232" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">KPI cards, exposure,</text>
-<text x="140" y="248" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">severity split, trends</text>
+<text x="140" y="215" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Dashboard</text>
+<text x="140" y="232" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">KPI cards, exposure,</text>
+<text x="140" y="248" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">severity split, trends</text>
 
 <rect fill="none" stroke="#38c6f4" stroke-width="1.5" x="50" y="300" width="180" height="90" rx="6"/>
-<text x="140" y="325" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Attack Map</text>
-<text x="140" y="342" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">ReactFlow force graph</text>
-<text x="140" y="358" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">blast-radius colouring</text>
+<text x="140" y="325" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Attack Map</text>
+<text x="140" y="342" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">ReactFlow force graph</text>
+<text x="140" y="358" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">blast-radius colouring</text>
 
 <rect fill="none" stroke="#38c6f4" stroke-width="1.5" x="50" y="410" width="180" height="80" rx="6"/>
-<text x="140" y="435" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Live Watch</text>
-<text x="140" y="452" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">real-time topology</text>
-<text x="140" y="468" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">mDNS discovery</text>
+<text x="140" y="435" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Live Watch</text>
+<text x="140" y="452" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">real-time topology</text>
+<text x="140" y="468" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">mDNS discovery</text>
 
 <!-- Group 2: Analyse -->
-<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="280" y="140" width="220" height="460" rx="8"/>
-<text x="390" y="165" text-anchor="middle" fill="currentColor" font="700 14px ui-sans-serif, system-ui, sans-serif">Analyse</text>
+<rect fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="280" y="140" width="220" height="460" rx="8"/>
+<text x="390" y="165" text-anchor="middle" fill="#e2e8f0" font="700 14px ui-sans-serif, system-ui, sans-serif">Analyse</text>
 
 <rect fill="none" stroke="#e94560" stroke-width="1.5" x="300" y="190" width="180" height="90" rx="6"/>
-<text x="390" y="215" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Breach Simulation</text>
-<text x="390" y="232" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Yen's k-shortest paths</text>
-<text x="390" y="248" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">step-by-step walkthrough</text>
+<text x="390" y="215" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Breach Simulation</text>
+<text x="390" y="232" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Yen's k-shortest paths</text>
+<text x="390" y="248" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">step-by-step walkthrough</text>
 
 <rect fill="none" stroke="#e94560" stroke-width="1.5" x="300" y="300" width="180" height="90" rx="6"/>
-<text x="390" y="325" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Findings</text>
-<text x="390" y="342" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">severity-ranked</text>
-<text x="390" y="358" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">filterable &middot; searchable</text>
+<text x="390" y="325" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Findings</text>
+<text x="390" y="342" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">severity-ranked</text>
+<text x="390" y="358" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">filterable · searchable</text>
 
 <rect fill="none" stroke="#e94560" stroke-width="1.5" x="300" y="410" width="180" height="80" rx="6"/>
-<text x="390" y="435" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">URL Analyser</text>
-<text x="390" y="452" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">reputation score</text>
-<text x="390" y="468" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">WHOIS &middot; heuristic &middot; ML</text>
+<text x="390" y="435" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">URL Analyser</text>
+<text x="390" y="452" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">reputation score</text>
+<text x="390" y="468" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">WHOIS · heuristic · ML</text>
 
 <!-- Group 3: Act -->
-<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="530" y="140" width="220" height="460" rx="8"/>
-<text x="640" y="165" text-anchor="middle" fill="currentColor" font="700 14px ui-sans-serif, system-ui, sans-serif">Act</text>
+<rect fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="530" y="140" width="220" height="460" rx="8"/>
+<text x="640" y="165" text-anchor="middle" fill="#e2e8f0" font="700 14px ui-sans-serif, system-ui, sans-serif">Act</text>
 
 <rect fill="none" stroke="#f4d03f" stroke-width="1.5" x="550" y="190" width="180" height="90" rx="6"/>
-<text x="640" y="215" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Remediation Studio</text>
-<text x="640" y="232" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">3-column layout</text>
-<text x="640" y="248" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Ansible playbook gen</text>
+<text x="640" y="215" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Remediation Studio</text>
+<text x="640" y="232" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">3-column layout</text>
+<text x="640" y="248" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Ansible playbook gen</text>
 
 <rect fill="none" stroke="#f4d03f" stroke-width="1.5" x="550" y="300" width="180" height="90" rx="6"/>
-<text x="640" y="325" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">AI Assistant</text>
-<text x="640" y="342" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">LLM-powered chat</text>
-<text x="640" y="358" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">remediation advice</text>
+<text x="640" y="325" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">AI Assistant</text>
+<text x="640" y="342" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">LLM-powered chat</text>
+<text x="640" y="358" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">remediation advice</text>
 
 <rect fill="none" stroke="#f4d03f" stroke-width="1.5" x="550" y="410" width="180" height="80" rx="6"/>
-<text x="640" y="435" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Reports</text>
-<text x="640" y="452" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">full org export</text>
-<text x="640" y="468" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">NetConfig download</text>
+<text x="640" y="435" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Reports</text>
+<text x="640" y="452" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">full org export</text>
+<text x="640" y="468" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">NetConfig download</text>
 
 <!-- Group 4: Detect -->
-<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="780" y="140" width="160" height="460" rx="8"/>
-<text x="860" y="165" text-anchor="middle" fill="currentColor" font="700 14px ui-sans-serif, system-ui, sans-serif">Detect</text>
+<rect fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="780" y="140" width="160" height="460" rx="8"/>
+<text x="860" y="165" text-anchor="middle" fill="#e2e8f0" font="700 14px ui-sans-serif, system-ui, sans-serif">Detect</text>
 
 <rect fill="none" stroke="#6ee7b7" stroke-width="1.5" x="800" y="190" width="120" height="90" rx="6"/>
-<text x="860" y="215" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Deep Scan</text>
-<text x="860" y="232" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">nmap autonomous</text>
-<text x="860" y="248" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">NVD CVE lookup</text>
+<text x="860" y="215" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Deep Scan</text>
+<text x="860" y="232" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">nmap autonomous</text>
+<text x="860" y="248" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">NVD CVE lookup</text>
 
 <rect fill="none" stroke="#6ee7b7" stroke-width="1.5" x="800" y="300" width="120" height="90" rx="6"/>
-<text x="860" y="325" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Auto Scan</text>
-<text x="860" y="342" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">scheduled triggers</text>
-<text x="860" y="358" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">APScheduler</text>
+<text x="860" y="325" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Auto Scan</text>
+<text x="860" y="342" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">scheduled triggers</text>
+<text x="860" y="358" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">APScheduler</text>
 
 <rect fill="none" stroke="#6ee7b7" stroke-width="1.5" x="800" y="410" width="120" height="80" rx="6"/>
-<text x="860" y="435" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Threat Intel</text>
-<text x="860" y="452" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">live feed integration</text>
-<text x="860" y="468" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">enrichment</text>
+<text x="860" y="435" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Threat Intel</text>
+<text x="860" y="452" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">live feed integration</text>
+<text x="860" y="468" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">enrichment</text>
 
 <!-- Group 5: Alert -->
-<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="960" y="140" width="120" height="460" rx="8"/>
-<text x="1020" y="165" text-anchor="middle" fill="currentColor" font="700 14px ui-sans-serif, system-ui, sans-serif">Alert</text>
+<rect fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="960" y="140" width="120" height="460" rx="8"/>
+<text x="1020" y="165" text-anchor="middle" fill="#e2e8f0" font="700 14px ui-sans-serif, system-ui, sans-serif">Alert</text>
 
 <rect fill="none" stroke="#a78bfa" stroke-width="1.5" x="975" y="190" width="90" height="90" rx="6"/>
-<text x="1020" y="215" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Telegram</text>
-<text x="1020" y="232" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">critical finding</text>
-<text x="1020" y="248" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">push alerts</text>
+<text x="1020" y="215" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Telegram</text>
+<text x="1020" y="232" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">critical finding</text>
+<text x="1020" y="248" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">push alerts</text>
 
 <rect fill="none" stroke="#a78bfa" stroke-width="1.5" x="975" y="300" width="90" height="90" rx="6"/>
-<text x="1020" y="325" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Chrome Guard</text>
-<text x="1020" y="342" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">URL blocking</text>
-<text x="1020" y="358" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">warning page</text>
+<text x="1020" y="325" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Chrome Guard</text>
+<text x="1020" y="342" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">URL blocking</text>
+<text x="1020" y="358" text-anchor="middle" fill="#e2e8f0" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">warning page</text>
 
 <!-- Group 6: Manage (bottom band) -->
-<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="30" y="510" width="1050" height="90" rx="8"/>
-<text x="80" y="540" fill="currentColor" font="700 14px ui-sans-serif, system-ui, sans-serif">Manage</text>
+<rect fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="30" y="510" width="1050" height="90" rx="8"/>
+<text x="80" y="540" fill="#e2e8f0" font="700 14px ui-sans-serif, system-ui, sans-serif">Manage</text>
 
 <rect fill="none" stroke="#fb923c" stroke-width="1.5" x="80" y="550" width="420" height="38" rx="6"/>
-<text x="290" y="573" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Auth &middot; JWT &middot; org mgmt &middot; multi-tenant</text>
+<text x="290" y="573" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Auth · JWT · org mgmt · multi-tenant</text>
 
 <rect fill="none" stroke="#fb923c" stroke-width="1.5" x="530" y="550" width="420" height="38" rx="6"/>
-<text x="740" y="573" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Settings &middot; org config &middot; preferences</text>
+<text x="740" y="573" text-anchor="middle" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Settings · org config · preferences</text>
 
 </svg>
-</figure>

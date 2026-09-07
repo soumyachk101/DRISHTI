@@ -1,5 +1,6 @@
-<figure>
- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Request Lifecycle sequence: analyst logs in through Web UI to API Gateway, which validates JWT and queries service layer, database, and graph engine to return dashboard data">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Request Lifecycle sequence: analyst logs in through Web UI to API Gateway, which validates JWT and queries service layer, database, and graph engine to return dashboard data">
+  <rect width="1200" height="520" fill="#0a0a1a" rx="8"/>
  <title>Request Lifecycle</title>
  <desc>Sequence showing login flow (JWT issuance) then dashboard request flow through API Gateway, Service Layer, Database, and Graph Engine (NetworkX DiGraph + Yen's k-shortest)</desc>
 
@@ -144,5 +145,3 @@
  <!-- Already drawn as background rects above -->
 
  </svg>
- <figcaption><strong>Figure 5.</strong> Request Lifecycle — the analyst logs in via the Web UI; the API Gateway validates credentials and issues a JWT. Subsequent dashboard requests carry the token through Service Layer, which queries PostgreSQL for assets and findings, then calls the Graph Engine (NetworkX DiGraph + Yen's k-shortest) to compute attack paths and dollar prices before returning aggregated metrics.</figcaption>
-</figure>

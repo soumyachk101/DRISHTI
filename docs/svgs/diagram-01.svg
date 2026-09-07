@@ -1,5 +1,6 @@
-<figure>
- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" role="img" aria-label="C1 System Context: analyst and external services interact with the Drishti platform via Web UI, REST API, Edge Agent, and Chrome Extension">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" role="img" aria-label="C1 System Context: analyst and external services interact with the Drishti platform via Web UI, REST API, Edge Agent, and Chrome Extension">
+  <rect width="1100" height="840" fill="#0a0a1a" rx="8"/>
  <title>C1 — System Context</title>
  <desc>Security analyst uses Web UI; Edge Agent and Chrome Extension ingest data; API connects to NVD, Telegram, DNS, and nmap</desc>
 
@@ -106,5 +107,3 @@
  <text x="534" y="433" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">subprocess</text>
 
  </svg>
- <figcaption><strong>Figure 1.</strong> C1 System Context — the Security Analyst and external services (NVD, Telegram, DNS, nmap) interact with the Drishti platform through the Web UI, Backend API, Edge Agent, and Chrome Extension.</figcaption>
-</figure>

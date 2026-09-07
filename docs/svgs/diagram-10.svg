@@ -1,11 +1,11 @@
-<figure>
-<figcaption><strong>Recompute &amp; Exposure Tracking</strong> — five graph-mutating events fan in to a seven-step pipeline that re-prices every INTERNET &rarr; crown-jewel path and re-emits dashboard metrics.</figcaption>
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" role="img" aria-label="Five trigger events feed a seven-step recompute pipeline that updates five dashboard metrics.">
+  <rect width="1080" height="720" fill="#0a0a1a" rx="8"/>
 
 <!-- Section labels -->
-<g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">
+<g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#e2e8f0">
 <text x="120" y="28" text-anchor="middle" font-weight="700">Trigger Events</text>
-<text x="540" y="28" text-anchor="middle" font-weight="700">Recompute Pipeline &middot; 7 Steps</text>
+<text x="540" y="28" text-anchor="middle" font-weight="700">Recompute Pipeline · 7 Steps</text>
 <text x="920" y="28" text-anchor="middle" font-weight="700">Dashboard Results</text>
 </g>
 
@@ -31,40 +31,40 @@
 <text x="120" y="574" text-anchor="middle" fill="#fff" opacity="0.85" font="11px ui-sans-serif, system-ui, sans-serif">graph re-prunes</text>
 
 <!-- Pipeline: 7 steps -->
-<rect x="320" y="60" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="80" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">1</text>
-<text x="400" y="80" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Load Org Assets</text>
-<text x="400" y="96" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">hydrate every node in the org's DiGraph</text>
+<rect x="320" y="60" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="80" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">1</text>
+<text x="400" y="80" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Load Org Assets</text>
+<text x="400" y="96" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">hydrate every node in the org's DiGraph</text>
 
-<rect x="320" y="150" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="170" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">2</text>
-<text x="400" y="170" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Rebuild NetworkX</text>
-<text x="400" y="186" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">construct directed graph from loaded nodes</text>
+<rect x="320" y="150" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="170" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">2</text>
+<text x="400" y="170" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Rebuild NetworkX</text>
+<text x="400" y="186" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">construct directed graph from loaded nodes</text>
 
-<rect x="320" y="240" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="260" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">3</text>
-<text x="400" y="260" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Yen's k-Shortest Paths</text>
-<text x="400" y="276" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">enumerate INTERNET &rarr; every crown jewel</text>
+<rect x="320" y="240" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="260" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">3</text>
+<text x="400" y="260" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Yen's k-Shortest Paths</text>
+<text x="400" y="276" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">enumerate INTERNET → every crown jewel</text>
 
-<rect x="320" y="330" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="350" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">4</text>
-<text x="400" y="350" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Price Each Path</text>
-<text x="400" y="366" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">$exposure = &Sigma;(CVSS &times; blast-radius)</text>
+<rect x="320" y="330" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="350" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">4</text>
+<text x="400" y="350" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Price Each Path</text>
+<text x="400" y="366" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">$exposure = &amp;Sigma;(CVSS &amp;times; blast-radius)</text>
 
-<rect x="320" y="420" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="440" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">5</text>
-<text x="400" y="440" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Min-Cut Analysis</text>
-<text x="400" y="456" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">identify chokepoints whose removal breaks paths</text>
+<rect x="320" y="420" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="440" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">5</text>
+<text x="400" y="440" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Min-Cut Analysis</text>
+<text x="400" y="456" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">identify chokepoints whose removal breaks paths</text>
 
-<rect x="320" y="510" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="530" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">6</text>
-<text x="400" y="530" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Aggregate Exposure</text>
-<text x="400" y="546" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">union of all priced paths &rarr; total $ at risk</text>
+<rect x="320" y="510" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="530" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">6</text>
+<text x="400" y="530" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Aggregate Exposure</text>
+<text x="400" y="546" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">union of all priced paths → total $ at risk</text>
 
-<rect x="320" y="600" width="440" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="370" y="620" fill="currentColor" font="700 12px ui-sans-serif, system-ui, sans-serif">7</text>
-<text x="400" y="620" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Store + Emit</text>
-<text x="400" y="636" fill="currentColor" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">persist metrics, publish over WebSocket</text>
+<rect x="320" y="600" width="440" height="46" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="370" y="620" fill="#e2e8f0" font="700 12px ui-sans-serif, system-ui, sans-serif">7</text>
+<text x="400" y="620" fill="#e2e8f0" font="600 12px ui-sans-serif, system-ui, sans-serif">Store + Emit</text>
+<text x="400" y="636" fill="#e2e8f0" opacity="0.75" font="11px ui-sans-serif, system-ui, sans-serif">persist metrics, publish over WebSocket</text>
 
 <!-- Results: 5 gold nodes -->
 <rect x="820" y="60" width="240" height="46" rx="6" fill="#0f3460" stroke="#f4d03f" stroke-width="2"/>
@@ -98,13 +98,13 @@
 <text x="265" y="73" text-anchor="middle" fill="#e94560" font="11px ui-sans-serif, system-ui, sans-serif">fires</text>
 
 <!-- Pipeline chain -->
-<g fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="M540,106 L540,150"></path><polygon points="536.0,142.0 540,150 544.0,142.0" fill="currentColor"/>
-<path d="M540,196 L540,240"></path><polygon points="536.0,232.0 540,240 544.0,232.0" fill="currentColor"/>
-<path d="M540,286 L540,330"></path><polygon points="536.0,322.0 540,330 544.0,322.0" fill="currentColor"/>
-<path d="M540,376 L540,420"></path><polygon points="536.0,412.0 540,420 544.0,412.0" fill="currentColor"/>
-<path d="M540,466 L540,510"></path><polygon points="536.0,502.0 540,510 544.0,502.0" fill="currentColor"/>
-<path d="M540,556 L540,600"></path><polygon points="536.0,592.0 540,600 544.0,592.0" fill="currentColor"/>
+<g fill="none" stroke="#475569" stroke-width="1.5">
+<path d="M540,106 L540,150"></path><polygon points="536.0,142.0 540,150 544.0,142.0" fill="#e2e8f0"/>
+<path d="M540,196 L540,240"></path><polygon points="536.0,232.0 540,240 544.0,232.0" fill="#e2e8f0"/>
+<path d="M540,286 L540,330"></path><polygon points="536.0,322.0 540,330 544.0,322.0" fill="#e2e8f0"/>
+<path d="M540,376 L540,420"></path><polygon points="536.0,412.0 540,420 544.0,412.0" fill="#e2e8f0"/>
+<path d="M540,466 L540,510"></path><polygon points="536.0,502.0 540,510 544.0,502.0" fill="#e2e8f0"/>
+<path d="M540,556 L540,600"></path><polygon points="536.0,592.0 540,600 544.0,592.0" fill="#e2e8f0"/>
 </g>
 
 <!-- Step 7 fans out -->
@@ -117,4 +117,3 @@
 </g>
 <text x="790" y="540" text-anchor="middle" fill="#f4d03f" font="11px ui-sans-serif, system-ui, sans-serif">publishes</text>
 </svg>
-</figure>

@@ -1,5 +1,5 @@
-<figure>
- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" role="img" aria-label="Backend Service Topology: requests flow from Security and Auth through 16 Business Logic services to optional Demo Data seed generation">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" role="img" aria-label="Backend Service Topology: requests flow from Security and Auth through 16 Business Logic services to optional Demo Data seed generation">
  <rect width="940" height="660" fill="#0a0a1a" rx="6"/>
  <text x="470" y="32" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#e0e0e0" letter-spacing="0.5">Backend Service Topology</text>
 
@@ -125,5 +125,3 @@
  <text x="28" y="605" font-family="system-ui,sans-serif" font-size="10" fill="#e0e0e0" opacity="0.85">&#x2192; Security layer validates JWT + rate-limits every request before it reaches Business services.</text>
  <text x="28" y="620" font-family="system-ui,sans-serif" font-size="10" fill="#e0e0e0" opacity="0.85">&#x2192; Business services can optionally write Demo Data seed files for onboarding new orgs.</text>
  </svg>
- <figcaption>Backend Service Topology — every API request passes through the Security layer (JWT auth, rate limiting, error handling) before reaching one of 16 Business Logic services; those services optionally generate Demo Data seed files for onboarding.</figcaption>
-</figure>
