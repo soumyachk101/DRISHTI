@@ -1,10 +1,5 @@
 <figure>
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 720" role="img" aria-label="Attack Graph Engine: seven network assets become NetworkX DiGraph nodes with priced edges, then graph algorithms enumerate attack paths, score risks, and recommend remediation">
- <defs>
- <marker id="ah2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#38c6f4"/></marker>
- <marker id="ah2-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e94560"/></marker>
- <marker id="ah2-gold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f4d03f"/></marker>
- </defs>
  <rect width="940" height="720" fill="#0a0a1a" rx="6"/>
  <text x="470" y="32" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="currentColor" letter-spacing="0.5">Attack Graph Engine</text>
  <text x="470" y="48" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Every asset becomes a node, every reachability relationship becomes a directed edge</text>
@@ -43,7 +38,8 @@
  <text x="34" y="385" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.7">CVSS 4.3 · $8K</text>
 
  <!-- Arrow: Input flows into Graph -->
- <line x1="239" y1="280" x2="295" y2="280" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah2)"/>
+ <line x1="239" y1="280" x2="295" y2="280" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="287.0,284.0 295,280 287.0,276.0" fill="#38c6f4"/>
  <text x="270" y="272" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">writes</text>
  <text x="270" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">nodes</text>
 
@@ -75,12 +71,18 @@
  <text x="340" y="264" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor">Mo</text>
 
  <!-- Edges between graph nodes -->
- <line x1="337" y1="120" x2="390" y2="112" stroke="#38c6f4" stroke-width="1.2" marker-end="url(#ah2)"/>
- <line x1="414" y1="112" x2="458" y2="134" stroke="#38c6f4" stroke-width="1.2" marker-end="url(#ah2)"/>
- <line x1="478" y1="146" x2="484" y2="186" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah2-red)"/>
- <line x1="358" y1="200" x2="484" y2="196" stroke="#38c6f4" stroke-width="1.2" marker-end="url(#ah2)"/>
- <line x1="360" y1="222" x2="360" y2="248" stroke="#38c6f4" stroke-width="1.2" marker-end="url(#ah2)"/>
- <line x1="340" y1="248" x2="416" y2="230" stroke="#38c6f4" stroke-width="1.2" marker-end="url(#ah2)"/>
+ <line x1="337" y1="120" x2="390" y2="112" stroke="#38c6f4" stroke-width="1.2"/>
+ <polygon points="382.7,117.1 390,112 381.5,109.2" fill="#38c6f4"/>
+ <line x1="414" y1="112" x2="458" y2="134" stroke="#38c6f4" stroke-width="1.2"/>
+ <polygon points="449.1,134.0 458,134 452.6,126.8" fill="#38c6f4"/>
+ <line x1="478" y1="146" x2="484" y2="186" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="478.9,178.7 484,186 486.8,177.5" fill="#e94560"/>
+ <line x1="358" y1="200" x2="484" y2="196" stroke="#38c6f4" stroke-width="1.2"/>
+ <polygon points="476.1,200.3 484,196 475.9,192.3" fill="#38c6f4"/>
+ <line x1="360" y1="222" x2="360" y2="248" stroke="#38c6f4" stroke-width="1.2"/>
+ <polygon points="356.0,240.0 360,248 364.0,240.0" fill="#38c6f4"/>
+ <line x1="340" y1="248" x2="416" y2="230" stroke="#38c6f4" stroke-width="1.2"/>
+ <polygon points="409.1,235.7 416,230 407.3,228.0" fill="#38c6f4"/>
 
  <text x="360" y="278" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.6">directed edges = reachability</text>
 
@@ -96,7 +98,8 @@
  <text x="402" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">+ Crit × 0.30 + Exp × 0.20 + Blast × 0.10</text>
 
  <!-- Arrow Graph → Algo -->
- <line x1="402" y1="425" x2="402" y2="455" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah2-red)"/>
+ <line x1="402" y1="425" x2="402" y2="455" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="398.0,447.0 402,455 406.0,447.0" fill="#e94560"/>
  <text x="402" y="445" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">triggers</text>
 
  <!-- ALGO panel -->
@@ -116,7 +119,8 @@
  <text x="402" y="616" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.75">Downstream impact per compromised node</text>
 
  <!-- Arrow Algo → Output -->
- <line x1="402" y1="638" x2="402" y2="660" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#ah2-gold)"/>
+ <line x1="402" y1="638" x2="402" y2="660" stroke="#f4d03f" stroke-width="1.5"/>
+ <polygon points="398.0,652.0 402,660 406.0,652.0" fill="#f4d03f"/>
  <text x="402" y="654" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f">writes</text>
 
  <!-- OUTPUT panel -->
@@ -129,15 +133,18 @@
  <text x="728" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="currentColor" opacity="0.7">Data Flow Summary</text>
 
  <!-- Flow lines -->
- <line x1="510" y1="280" x2="528" y2="280" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah2)"/>
+ <line x1="510" y1="280" x2="528" y2="280" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="520.0,284.0 528,280 520.0,276.0" fill="#38c6f4"/>
  <text x="515" y="276" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">graph</text>
  <text x="515" y="288" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">created</text>
 
- <line x1="510" y1="548" x2="528" y2="548" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah2-red)"/>
+ <line x1="510" y1="548" x2="528" y2="548" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="520.0,552.0 528,548 520.0,544.0" fill="#e94560"/>
  <text x="515" y="544" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e94560">algorithms</text>
  <text x="515" y="556" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#e94560">run</text>
 
- <line x1="510" y1="680" x2="528" y2="680" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#ah2-gold)"/>
+ <line x1="510" y1="680" x2="528" y2="680" stroke="#f4d03f" stroke-width="1.5"/>
+ <polygon points="520.0,684.0 528,680 520.0,676.0" fill="#f4d03f"/>
  <text x="515" y="676" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#f4d03f">results</text>
  <text x="515" y="688" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#f4d03f">emitted</text>
 

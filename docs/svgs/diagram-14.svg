@@ -1,12 +1,7 @@
 <figure>
 <figcaption><strong>Backend Data Flow in Detail</strong> &mdash; an incoming request enters through CORS / rate-limit / JWT middleware, traverses 16 REST routers into a service method, which fans to the NetworkX graph engine, external callers, and the SQLAlchemy ORM; the response serialises through Pydantic and returns, while an optional WebSocket streams live telemetry.</figcaption>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" role="img" aria-label="Request-to-response flow through middleware, routers, services, graph engine, external callers, database layer, and optional WebSocket.">
-<defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="currentColor"/></marker>
-<marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#e94560"/></marker>
-<marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#f4d03f"/></marker>
-<marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#38c6f4"/></marker>
-</defs>
+
 
 <!-- Column 1: Client + Middleware -->
 <rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="30" y="40" width="220" height="680" rx="8"/>
@@ -24,7 +19,8 @@
 <text x="140" y="277" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">org membership check</text>
 
 <!-- Client -> Middleware -->
-<line x1="140" y1="170" x2="140" y2="200" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="140" y1="170" x2="140" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="136.0,192.0 140.0,200.0 144.0,192.0" fill="currentColor"/>
 <text x="150" y="188" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">HTTP req</text>
 
 <!-- Column 2: Router Layer -->
@@ -37,7 +33,8 @@
 <text x="370" y="261" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">request body (Pydantic)</text>
 
 <!-- Middleware -> Router -->
-<line x1="140" y1="310" x2="370" y2="240" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="140" y1="310" x2="370" y2="240" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="363.5,246.2 370.0,240.0 361.2,238.5" fill="currentColor"/>
 <text x="220" y="268" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">route match</text>
 
 <!-- Column 3: Service Execution -->
@@ -62,15 +59,18 @@
 <text x="630" y="437" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">rate-limited &middot; retry w/ backoff</text>
 
 <!-- Router -> Service -->
-<line x1="370" y1="240" x2="630" y2="170" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="370" y1="240" x2="630" y2="170" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="623.3,175.9 630.0,170.0 621.2,168.2" fill="currentColor"/>
 <text x="480" y="198" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">dispatch</text>
 
 <!-- Service -> Graph Engine -->
-<line x1="630" y1="210" x2="630" y2="240" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#arrGold)"/>
+<line x1="630" y1="210" x2="630" y2="240" stroke="#f4d03f" stroke-width="1.5"/>
+<polygon points="626.0,232.0 630.0,240.0 634.0,232.0" fill="#f4d03f"/>
 <text x="640" y="228" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">invoke graph</text>
 
 <!-- Service -> External Calls -->
-<line x1="630" y1="245" x2="630" y2="360" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="630" y1="245" x2="630" y2="360" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="626.0,352.0 630.0,360.0 634.0,352.0" fill="currentColor"/>
 <text x="640" y="308" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">async outbound</text>
 
 <!-- Column 4: DB Layer + Response -->
@@ -97,23 +97,28 @@
 <text x="920" y="531" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">content-type: application/json</text>
 
 <!-- Service -> DB (forward) -->
-<line x1="630" y1="280" x2="920" y2="165" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="630" y1="280" x2="920" y2="165" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="914.0,171.7 920.0,165.0 911.1,164.2" fill="currentColor"/>
 <text x="770" y="218" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">query / persist</text>
 
 <!-- DB -> Service (return, dashed blue) -->
-<line x1="920" y1="165" x2="630" y2="245" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrBlue)"/>
+<line x1="920" y1="165" x2="630" y2="245" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="636.6,239.0 630.0,245.0 638.8,246.7" fill="#38c6f4"/>
 <text x="770" y="218" fill="#38c6f4" font="10px ui-sans-serif, system-ui, sans-serif">return rows</text>
 
 <!-- Service -> Response -->
-<line x1="630" y1="245" x2="920" y2="525" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrRed)"/>
+<line x1="630" y1="245" x2="920" y2="525" stroke="#e94560" stroke-width="1.5"/>
+<polygon points="911.5,522.3 920.0,525.0 917.0,516.6" fill="#e94560"/>
 <text x="780" y="385" fill="#e94560" font="10px ui-sans-serif, system-ui, sans-serif">Pydantic response</text>
 
 <!-- Optional WebSocket (dashed gold) -->
-<line x1="630" y1="375" x2="1050" y2="525" stroke="#f4d03f" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrGold)"/>
+<line x1="630" y1="375" x2="1050" y2="525" stroke="#f4d03f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="1041.1,526.1 1050.0,525.0 1043.8,518.5" fill="#f4d03f"/>
 <text x="850" y="445" fill="#f4d03f" font="10px ui-sans-serif, system-ui, sans-serif">optional WS stream</text>
 
 <!-- Response -> Client (return path) -->
-<line x1="920" y1="580" x2="140" y2="455" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="920" y1="580" x2="140" y2="455" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="148.5,452.3 140.0,455.0 147.3,460.2" fill="currentColor"/>
 <text x="500" y="500" fill="currentColor" font="11px ui-sans-serif, system-ui, sans-serif">HTTP 200 JSON (or WS frame)</text>
 
 <!-- Legend -->

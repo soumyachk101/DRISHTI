@@ -58,56 +58,53 @@
  <!-- ARROWS with labels -->
 
  <!-- Analyst → Web UI -->
- <line x1="160" y1="168" x2="160" y2="478" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="160" y1="168" x2="160" y2="478" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="160.0,478.0 156.0,472.0 164.0,472.0" fill="#38c6f4"/>
  <rect x="165" y="310" width="100" height="20" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="215" y="324" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + JWT</text>
 
  <!-- Web UI → API -->
- <line x1="300" y1="520" x2="438" y2="520" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="300" y1="520" x2="438" y2="520" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="438.0,520.0 432.0,524.0 432.0,516.0" fill="#38c6f4"/>
  <rect x="344" y="503" width="90" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="389" y="516" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">REST / JSON</text>
 
  <!-- Agent → API -->
- <line x1="300" y1="660" x2="438" y2="600" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="300" y1="660" x2="438" y2="600" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="438.0,600.0 434.1,606.1 430.9,598.7" fill="#38c6f4"/>
  <rect x="300" y="612" width="100" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="350" y="625" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">POST /ingest</text>
 
  <!-- Extension → API -->
- <line x1="660" y1="660" x2="660" y2="562" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="660" y1="660" x2="660" y2="562" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="660.0,562.0 664.0,568.0 656.0,568.0" fill="#38c6f4"/>
  <rect x="665" y="592" width="110" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="720" y="605" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">POST /urltrust</text>
 
  <!-- API → NVD -->
- <line x1="550" y1="480" x2="460" y2="148" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <line x1="550" y1="480" x2="460" y2="148" stroke="#f4d03f" stroke-width="1.5" stroke-dasharray="6,3"/>
+ <polygon points="460.0,148.0 465.4,152.7 457.7,154.8" fill="#f4d03f"/>
  <rect x="490" y="334" width="80" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="530" y="347" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">CVE lookup</text>
 
  <!-- API → Telegram -->
- <line x1="660" y1="520" x2="660" y2="148" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <line x1="660" y1="520" x2="660" y2="148" stroke="#f4d03f" stroke-width="1.5" stroke-dasharray="6,3"/>
+ <polygon points="660.0,148.0 664.0,154.0 656.0,154.0" fill="#f4d03f"/>
  <rect x="665" y="334" width="100" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="715" y="347" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">Push notifications</text>
 
  <!-- Agent → DNS -->
- <line x1="190" y1="620" x2="280" y2="148" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <line x1="190" y1="620" x2="280" y2="148" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="6,3"/>
+ <polygon points="280.0,148.0 282.8,154.6 274.9,153.1" fill="#38c6f4"/>
  <rect x="198" y="374" width="110" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="253" y="387" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">mDNS / DNS queries</text>
 
  <!-- API → nmap -->
- <line x1="550" y1="620" x2="460" y2="260" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <line x1="550" y1="620" x2="460" y2="260" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="6,3"/>
+ <polygon points="460.0,260.0 465.3,264.9 457.6,266.8" fill="#38c6f4"/>
  <rect x="494" y="420" width="80" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
  <text x="534" y="433" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">subprocess</text>
 
- <!-- Arrow marker definition -->
- <defs>
- <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" opacity="0.7"/>
- </marker>
- </defs>
-
- <!-- Set currentColor for all strokes -->
- <g color="#666" style="stroke:currentColor">
- <!-- most strokes set individually above; this provides fallback -->
- </g>
  </svg>
  <figcaption><strong>Figure 1.</strong> C1 System Context — the Security Analyst and external services (NVD, Telegram, DNS, nmap) interact with the Drishti platform through the Web UI, Backend API, Edge Agent, and Chrome Extension.</figcaption>
 </figure>

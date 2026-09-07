@@ -1,11 +1,6 @@
 <figure>
 <figcaption><strong>Recompute &amp; Exposure Tracking</strong> — five graph-mutating events fan in to a seven-step pipeline that re-prices every INTERNET &rarr; crown-jewel path and re-emits dashboard metrics.</figcaption>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" role="img" aria-label="Five trigger events feed a seven-step recompute pipeline that updates five dashboard metrics.">
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="currentColor"/></marker>
-<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#e94560"/></marker>
-<marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#f4d03f"/></marker>
-</defs>
 
 <!-- Section labels -->
 <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">
@@ -94,31 +89,31 @@
 
 <!-- Trigger funnel -->
 <g fill="none" stroke="#e94560" stroke-width="1.5">
-<path d="M210,83 L320,83" marker-end="url(#arrowRed)"/>
-<path d="M210,203 L320,97" marker-end="url(#arrowRed)"/>
-<path d="M210,323 L320,108" marker-end="url(#arrowRed)"/>
-<path d="M210,443 L320,119" marker-end="url(#arrowRed)"/>
-<path d="M210,563 L320,130" marker-end="url(#arrowRed)"/>
+<path d="M210,83 L320,83"></path><polygon points="312.0,87.0 320,83 312.0,79.0" fill="#e94560"/>
+<path d="M210,203 L320,97"></path><polygon points="317.0,105.4 320,97 311.5,99.7" fill="#e94560"/>
+<path d="M210,323 L320,108"></path><polygon points="319.9,116.9 320,108 312.8,113.3" fill="#e94560"/>
+<path d="M210,443 L320,119"></path><polygon points="321.2,127.9 320,119 313.6,125.3" fill="#e94560"/>
+<path d="M210,563 L320,130"></path><polygon points="321.9,138.7 320,130 314.2,136.8" fill="#e94560"/>
 </g>
 <text x="265" y="73" text-anchor="middle" fill="#e94560" font="11px ui-sans-serif, system-ui, sans-serif">fires</text>
 
 <!-- Pipeline chain -->
 <g fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="M540,106 L540,150" marker-end="url(#arrow)"/>
-<path d="M540,196 L540,240" marker-end="url(#arrow)"/>
-<path d="M540,286 L540,330" marker-end="url(#arrow)"/>
-<path d="M540,376 L540,420" marker-end="url(#arrow)"/>
-<path d="M540,466 L540,510" marker-end="url(#arrow)"/>
-<path d="M540,556 L540,600" marker-end="url(#arrow)"/>
+<path d="M540,106 L540,150"></path><polygon points="536.0,142.0 540,150 544.0,142.0" fill="currentColor"/>
+<path d="M540,196 L540,240"></path><polygon points="536.0,232.0 540,240 544.0,232.0" fill="currentColor"/>
+<path d="M540,286 L540,330"></path><polygon points="536.0,322.0 540,330 544.0,322.0" fill="currentColor"/>
+<path d="M540,376 L540,420"></path><polygon points="536.0,412.0 540,420 544.0,412.0" fill="currentColor"/>
+<path d="M540,466 L540,510"></path><polygon points="536.0,502.0 540,510 544.0,502.0" fill="currentColor"/>
+<path d="M540,556 L540,600"></path><polygon points="536.0,592.0 540,600 544.0,592.0" fill="currentColor"/>
 </g>
 
 <!-- Step 7 fans out -->
 <g fill="none" stroke="#f4d03f" stroke-width="1.5">
-<path d="M760,623 L820,83" marker-end="url(#arrowGold)"/>
-<path d="M760,623 L820,203" marker-end="url(#arrowGold)"/>
-<path d="M760,623 L820,323" marker-end="url(#arrowGold)"/>
-<path d="M760,623 L820,443" marker-end="url(#arrowGold)"/>
-<path d="M760,623 L820,563" marker-end="url(#arrowGold)"/>
+<path d="M760,623 L820,83"></path><polygon points="823.1,91.4 820,83 815.1,90.5" fill="#f4d03f"/>
+<path d="M760,623 L820,203"></path><polygon points="822.8,211.5 820,203 814.9,210.4" fill="#f4d03f"/>
+<path d="M760,623 L820,323"></path><polygon points="822.4,331.6 820,323 814.5,330.1" fill="#f4d03f"/>
+<path d="M760,623 L820,443"></path><polygon points="821.3,451.9 820,443 813.7,449.3" fill="#f4d03f"/>
+<path d="M760,623 L820,563"></path><polygon points="817.2,571.5 820,563 811.5,565.8" fill="#f4d03f"/>
 </g>
 <text x="790" y="540" text-anchor="middle" fill="#f4d03f" font="11px ui-sans-serif, system-ui, sans-serif">publishes</text>
 </svg>

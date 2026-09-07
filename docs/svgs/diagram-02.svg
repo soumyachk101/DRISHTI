@@ -89,64 +89,63 @@
  <!-- Solid arrows (request path) -->
 
  <!-- Web → Routers -->
- <line x1="260" y1="94" x2="318" y2="94" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="260" y1="94" x2="318" y2="94" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="318.0,94.0 312.0,98.0 312.0,90.0" fill="#38c6f4"/>
  <rect x="264" y="75" width="96" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="312" y="87" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + JWT</text>
 
  <!-- Ext → Routers -->
- <line x1="260" y1="174" x2="318" y2="174" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="260" y1="174" x2="318" y2="174" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="318.0,174.0 312.0,178.0 312.0,170.0" fill="#38c6f4"/>
  <rect x="264" y="155" width="100" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="314" y="167" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + Bearer</text>
 
  <!-- Agent → Routers -->
- <line x1="300" y1="500" x2="318" y2="272" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="300" y1="500" x2="318" y2="272" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="318.0,272.0 321.5,278.3 313.5,277.7" fill="#38c6f4"/>
  <rect x="303" y="360" width="80" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="343" y="372" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">ingest</text>
 
  <!-- Routers → Auth -->
- <line x1="580" y1="108" x2="580" y2="148" stroke="#aaa" stroke-width="1" marker-end="url(#arrow-grey)"/>
+ <line x1="580" y1="108" x2="580" y2="148" stroke="#aaa" stroke-width="1"/>
+ <polygon points="580.0,148.0 576.0,142.0 584.0,142.0" fill="#888"/>
 
  <!-- Routers → Services -->
- <line x1="580" y1="166" x2="580" y2="200" stroke="#aaa" stroke-width="1" marker-end="url(#arrow-grey)"/>
+ <line x1="580" y1="166" x2="580" y2="200" stroke="#aaa" stroke-width="1"/>
+ <polygon points="580.0,200.0 576.0,194.0 584.0,194.0" fill="#888"/>
 
  <!-- Services → Models -->
- <line x1="580" y1="252" x2="580" y2="272" stroke="#aaa" stroke-width="1" marker-end="url(#arrow-grey)"/>
+ <line x1="580" y1="252" x2="580" y2="272" stroke="#aaa" stroke-width="1"/>
+ <polygon points="580.0,272.0 576.0,266.0 584.0,266.0" fill="#888"/>
 
  <!-- Models → DB -->
- <line x1="455" y1="224" x2="455" y2="458" stroke="#f4d03f" stroke-width="1" marker-end="url(#arrowhead)"/>
+ <line x1="455" y1="224" x2="455" y2="458" stroke="#f4d03f" stroke-width="1"/>
+ <polygon points="455.0,458.0 451.0,452.0 459.0,452.0" fill="#f4d03f"/>
  <rect x="420" y="310" width="90" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="465" y="322" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">SQLAlchemy ORM</text>
 
  <!-- Services → Redis -->
- <line x1="705" y1="224" x2="890" y2="458" stroke="#f4d03f" stroke-width="1" marker-end="url(#arrow-grey)" stroke-dasharray="4,3"/>
+ <line x1="705" y1="224" x2="890" y2="458" stroke="#f4d03f" stroke-width="1" stroke-dasharray="4,3"/>
+ <polygon points="890.0,458.0 883.1,455.8 889.4,450.8" fill="#888"/>
  <rect x="740" y="316" width="100" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="790" y="328" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">Session cache</text>
 
  <!-- Dashed arrows (external calls from services) -->
- <line x1="340" y1="166" x2="940" y2="80" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3" marker-end="url(#arrow-dash)"/>
+ <line x1="340" y1="166" x2="940" y2="80" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
+ <polygon points="940.0,80.0 934.6,84.8 933.5,76.9" fill="#f4d03f"/>
  <rect x="640" y="108" width="90" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="685" y="120" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">CVE lookup</text>
 
- <line x1="340" y1="130" x2="940" y2="140" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3" marker-end="url(#arrow-dash)"/>
+ <line x1="340" y1="130" x2="940" y2="140" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
+ <polygon points="940.0,140.0 933.9,143.9 934.1,135.9" fill="#f4d03f"/>
  <rect x="640" y="124" width="70" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="675" y="136" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">notify</text>
 
- <line x1="340" y1="186" x2="940" y2="198" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3" marker-end="url(#arrow-dash)"/>
+ <line x1="340" y1="186" x2="940" y2="198" stroke="#f4d03f" stroke-width="1" stroke-dasharray="6,3"/>
+ <polygon points="940.0,198.0 933.9,201.9 934.1,193.9" fill="#f4d03f"/>
  <rect x="640" y="176" width="70" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
  <text x="675" y="188" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">AI calls</text>
 
- <!-- Marker definitions -->
- <defs>
- <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" opacity="0.8"/>
- </marker>
- <marker id="arrow-grey" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
- <polygon points="0 0, 8 3, 0 6" fill="#888" opacity="0.7"/>
- </marker>
- <marker id="arrow-dash" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
- <polygon points="0 0, 8 3, 0 6" fill="#f4d03f" opacity="0.7"/>
- </marker>
- </defs>
  </svg>
  <figcaption><strong>Figure 2.</strong> C2 Container Diagram — four-tier architecture: client (Web SPA + Chrome Extension) connects over HTTPS to FastAPI routers, which delegate through the service and model layers to PostgreSQL/Redis and call out to NVD, Telegram, and the LLM provider.</figcaption>
 </figure>

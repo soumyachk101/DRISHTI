@@ -1,10 +1,5 @@
 <figure>
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-label="Attack Path Enumeration: three distinct paths from Internet to the crown jewel database, with cumulative dollar exposure and severity ratings">
- <defs>
- <marker id="ah3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#38c6f4"/></marker>
- <marker id="ah3-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e94560"/></marker>
- <marker id="ah3-gold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f4d03f"/></marker>
- </defs>
  <rect width="960" height="760" fill="#0a0a1a" rx="6"/>
  <text x="480" y="28" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="currentColor" letter-spacing="0.5">Attack Path Enumeration</text>
  <text x="480" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Yen's k-shortest algorithm: three distinct Internet → Crown Jewel paths ranked by total dollar exposure</text>
@@ -52,9 +47,12 @@
  <text x="178" y="230" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">reach +</text>
 
  <!-- Arrow lines -->
- <line x1="110" y1="138" x2="110" y2="148" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah3)"/>
- <line x1="110" y1="188" x2="110" y2="198" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah3-red)"/>
- <line x1="110" y1="238" x2="110" y2="248" stroke="#e94560" stroke-width="2" marker-end="url(#ah3-red)"/>
+ <line x1="110" y1="138" x2="110" y2="148" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="106.0,140.0 110,148 114.0,140.0" fill="#38c6f4"/>
+ <line x1="110" y1="188" x2="110" y2="198" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="106.0,190.0 110,198 114.0,190.0" fill="#e94560"/>
+ <line x1="110" y1="238" x2="110" y2="248" stroke="#e94560" stroke-width="2"/>
+ <polygon points="106.0,240.0 110,248 114.0,240.0" fill="#e94560"/>
 
  <!-- Result box -->
  <rect x="170" y="246" width="136" height="28" rx="4" fill="#e94560" stroke="#ff6b6b" stroke-width="2"/>
@@ -83,8 +81,10 @@
  <text x="404" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#f4d03f">&#x1F48E; Crown Jewel</text>
  <text x="404" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f" opacity="0.85">db.acme-retail.dev · $500K</text>
 
- <line x1="404" y1="138" x2="404" y2="148" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah3)"/>
- <line x1="404" y1="188" x2="404" y2="198" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah3-red)"/>
+ <line x1="404" y1="138" x2="404" y2="148" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="400.0,140.0 404,148 408.0,140.0" fill="#38c6f4"/>
+ <line x1="404" y1="188" x2="404" y2="198" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="400.0,190.0 404,198 408.0,190.0" fill="#e94560"/>
 
  <text x="448" y="134" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">reach</text>
  <text x="448" y="180" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">reach</text>
@@ -122,9 +122,12 @@
  <text x="716" y="264" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#f4d03f">&#x1F48E; Crown Jewel</text>
  <text x="716" y="277" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f" opacity="0.85">db.acme-retail.dev · $500K</text>
 
- <line x1="716" y1="138" x2="716" y2="148" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah3)"/>
- <line x1="716" y1="188" x2="716" y2="198" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah3)"/>
- <line x1="716" y1="238" x2="716" y2="248" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah3)"/>
+ <line x1="716" y1="138" x2="716" y2="148" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="712.0,140.0 716,148 720.0,140.0" fill="#38c6f4"/>
+ <line x1="716" y1="188" x2="716" y2="198" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="712.0,190.0 716,198 720.0,190.0" fill="#38c6f4"/>
+ <line x1="716" y1="238" x2="716" y2="248" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="712.0,240.0 716,248 720.0,240.0" fill="#38c6f4"/>
 
  <text x="760" y="134" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">reach</text>
  <text x="760" y="180" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">reach</text>

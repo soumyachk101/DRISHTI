@@ -34,7 +34,7 @@ Drishti is a defensive cybersecurity platform that maps your network, prices eve
 - [Authentication & Security](#-authentication--security)
 - [Features](#-features)
 - [Quick Start](#-quick-start)
-- [Tech Stack](#-tech-stack)
+- [Tech Stack](#-full-tech-stack)
 - [Repository Map](#-repository-map)
 - [Testing](#-testing)
 - [Demo Network — Acme Retail](#-demo-network--acme-retail)
@@ -2693,4 +2693,3 @@ Login: `analyst@acme-retail.dev` / `drishti-demo`
 *Defensive only. Maps, prices, and remediates. Never attacks.*
 
 </div>
-# DRISHTI

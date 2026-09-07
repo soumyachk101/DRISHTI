@@ -1,11 +1,5 @@
 <figure>
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-label="Risk Scoring Model: four weighted risk inputs flow through a node-price formula and path-cost formula to produce node scores, dollar prices, and severity ratings">
- <defs>
- <marker id="ah4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#38c6f4"/></marker>
- <marker id="ah4-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e94560"/></marker>
- <marker id="ah4-gold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f4d03f"/></marker>
- <marker id="ah4-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#22c55e"/></marker>
- </defs>
  <rect width="960" height="760" fill="#0a0a1a" rx="6"/>
  <text x="480" y="28" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="currentColor" letter-spacing="0.5">Risk Scoring Model</text>
  <text x="480" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Four inputs, four weights → weighted formula → node price & path cost → three outputs</text>
@@ -65,17 +59,22 @@
  <text x="284" y="344" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Blast</text>
 
  <!-- Arrows: Inputs → Weights -->
- <line x1="204" y1="135" x2="224" y2="135" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <line x1="204" y1="135" x2="224" y2="135" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="216.0,139.0 224,135 216.0,131.0" fill="#38c6f4"/>
  <text x="216" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.4</text>
- <line x1="204" y1="199" x2="224" y2="199" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <line x1="204" y1="199" x2="224" y2="199" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="216.0,203.0 224,199 216.0,195.0" fill="#38c6f4"/>
  <text x="216" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.3</text>
- <line x1="204" y1="263" x2="224" y2="263" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <line x1="204" y1="263" x2="224" y2="263" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="216.0,267.0 224,263 216.0,259.0" fill="#38c6f4"/>
  <text x="216" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.2</text>
- <line x1="204" y1="327" x2="224" y2="327" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <line x1="204" y1="327" x2="224" y2="327" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="216.0,331.0 224,327 216.0,323.0" fill="#38c6f4"/>
  <text x="216" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.1</text>
 
  <!-- Arrow Weights → Formulas -->
- <line x1="344" y1="380" x2="344" y2="410" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah4-red)"/>
+ <line x1="344" y1="380" x2="344" y2="410" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="340.0,402.0 344,410 348.0,402.0" fill="#e94560"/>
  <text x="344" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">into</text>
 
  <!-- ======= SECTION 3: FORMULAS ======= -->
@@ -117,7 +116,8 @@
  <text x="374" y="504" font-family="monospace,sans-serif" font-size="9" fill="#f4d03f"> ≈ $118K or $725K</text>
 
  <!-- Arrow Formulas → Output -->
- <line x1="484" y1="520" x2="484" y2="560" stroke="#f4d03f" stroke-width="2" marker-end="url(#ah4-gold)"/>
+ <line x1="484" y1="520" x2="484" y2="560" stroke="#f4d03f" stroke-width="2"/>
+ <polygon points="480.0,552.0 484,560 488.0,552.0" fill="#f4d03f"/>
  <text x="484" y="546" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f">writes</text>
 
  <!-- ======= SECTION 4: OUTPUTS ======= -->
@@ -126,7 +126,8 @@
  <text x="724" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Per-node and per-path scores</text>
 
  <!-- Arrow from formula section to output section -->
- <line x1="614" y1="280" x2="624" y2="280" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <line x1="614" y1="280" x2="624" y2="280" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="616.0,284.0 624,280 616.0,276.0" fill="#38c6f4"/>
 
  <!-- O1: Node Score -->
  <rect x="634" y="108" width="180" height="80" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
@@ -185,7 +186,8 @@
  <text x="34" y="450" font-family="monospace,sans-serif" font-size="10" fill="#f4d03f" font-weight="600"> Total = 6.24 → $500K (DB)</text>
 
  <!-- Arrow to dollar conversion -->
- <line x1="324" y1="380" x2="344" y2="380" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <line x1="324" y1="380" x2="344" y2="380" stroke="#38c6f4" stroke-width="1.5"/>
+ <polygon points="336.0,384.0 344,380 336.0,376.0" fill="#38c6f4"/>
  <text x="338" y="374" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">×$</text>
  <text x="338" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">factor</text>
 
@@ -200,7 +202,8 @@
  <text x="364" y="450" font-family="monospace,sans-serif" font-size="9" fill="#f4d03f">Path cost inflates dramatically</text>
 
  <!-- Arrow blast → path -->
- <line x1="614" y1="394" x2="624" y2="394" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah4-red)"/>
+ <line x1="614" y1="394" x2="624" y2="394" stroke="#e94560" stroke-width="1.5"/>
+ <polygon points="616.0,398.0 624,394 616.0,390.0" fill="#e94560"/>
  <text x="618" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">adds</text>
 
  <!-- Mechanism: Path cost -->

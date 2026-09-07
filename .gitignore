@@ -1,20 +1,105 @@
+# ==============================================================================
+# Drishti .gitignore
+# Ensures ONLY Drishti project source files & assets are tracked in Git
+# ==============================================================================
+
+# --- Operating System & IDE ---
 .DS_Store
-.env
-.env.local
-.env.*.local
-*.log
-.pheromone/
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# --- AI & Agent Tooling / Scratch Workspaces ---
+.agents/
 .claude/
 .gemini/
+.pheromone/
+.playwright-mcp/
 .code-review-graph/
-__pycache__/
-*.pyc
-node_modules/
-dist/
-build/
-drishti.db
-*.tsbuildinfo
+.mcp.json
+.githooks/
+feedback.md
 PhotoshopExtension_Image.png
 Drishti Docs/
 drishti docs/
-.playwright-mcp/
+
+# --- Root & Docs Temporary Scratch Scripts ---
+/*.py
+docs/**/*.py
+docs/*.py
+
+# --- Environment & Secret Credentials ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.env
+server/.env
+web/.env
+
+# --- Databases & Local Storage ---
+*.db
+*.sqlite
+*.sqlite3
+drishti.db
+server/drishti.db
+
+# --- Python & Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+server/.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+server/.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Node & Frontend Build Artifacts ---
+node_modules/
+web/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dist/
+web/dist/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+web/tsconfig.tsbuildinfo
+.vite/
+web/.vite/
+
+# --- Logs ---
+*.log
+logs/
