@@ -1,0 +1,122 @@
+<figure>
+<figcaption><strong>Backend Data Flow in Detail</strong> &mdash; an incoming request enters through CORS / rate-limit / JWT middleware, traverses 16 REST routers into a service method, which fans to the NetworkX graph engine, external callers, and the SQLAlchemy ORM; the response serialises through Pydantic and returns, while an optional WebSocket streams live telemetry.</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" role="img" aria-label="Request-to-response flow through middleware, routers, services, graph engine, external callers, database layer, and optional WebSocket.">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="currentColor"/></marker>
+<marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#e94560"/></marker>
+<marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#f4d03f"/></marker>
+<marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#38c6f4"/></marker>
+</defs>
+
+<!-- Column 1: Client + Middleware -->
+<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="30" y="40" width="220" height="680" rx="8"/>
+<text x="50" y="62" fill="currentColor" font="700 13px ui-sans-serif, system-ui, sans-serif">Incoming Request</text>
+
+<rect fill="none" stroke="currentColor" stroke-width="1.5" x="50" y="80" width="180" height="90" rx="6"/>
+<text x="140" y="110" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Client</text>
+<text x="140" y="127" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Web &middot; Agent &middot; Extension</text>
+<text x="140" y="143" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">HTTP / WebSocket</text>
+
+<rect fill="none" stroke="currentColor" stroke-width="1.5" x="50" y="200" width="180" height="110" rx="6"/>
+<text x="140" y="228" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">FastAPI Middleware</text>
+<text x="140" y="245" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">CORS &middot; Rate Limit &middot; Auth</text>
+<text x="140" y="261" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">verify JWT</text>
+<text x="140" y="277" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">org membership check</text>
+
+<!-- Client -> Middleware -->
+<line x1="140" y1="170" x2="140" y2="200" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="150" y="188" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">HTTP req</text>
+
+<!-- Column 2: Router Layer -->
+<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="280" y="40" width="180" height="680" rx="8"/>
+<text x="300" y="62" fill="currentColor" font="700 13px ui-sans-serif, system-ui, sans-serif">Router Layer</text>
+
+<rect fill="none" stroke="currentColor" stroke-width="1.5" x="300" y="200" width="140" height="80" rx="6"/>
+<text x="370" y="228" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">16 REST Routers</text>
+<text x="370" y="245" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">url &rarr; service method</text>
+<text x="370" y="261" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">request body (Pydantic)</text>
+
+<!-- Middleware -> Router -->
+<line x1="140" y1="310" x2="370" y2="240" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="220" y="268" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">route match</text>
+
+<!-- Column 3: Service Execution -->
+<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="500" y="40" width="260" height="680" rx="8"/>
+<text x="520" y="62" fill="currentColor" font="700 13px ui-sans-serif, system-ui, sans-serif">Service Execution</text>
+
+<rect fill="none" stroke="#e94560" stroke-width="1.5" x="520" y="130" width="220" height="80" rx="6"/>
+<text x="630" y="158" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Service Method</text>
+<text x="630" y="175" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">e.g. get_attack_paths()</text>
+<text x="630" y="191" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">orchestrator</text>
+
+<rect fill="none" stroke="#f4d03f" stroke-width="1.5" x="520" y="240" width="220" height="90" rx="6"/>
+<text x="630" y="268" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Graph Engine</text>
+<text x="630" y="285" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">NetworkX + Yen's k-Shortest</text>
+<text x="630" y="301" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">min-cut &middot; blast-radius</text>
+<text x="630" y="317" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">DiGraph reconstruction</text>
+
+<rect fill="none" stroke="currentColor" stroke-width="1.5" x="520" y="360" width="220" height="90" rx="6"/>
+<text x="630" y="388" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">External Calls</text>
+<text x="630" y="405" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">NVD &middot; Telegram &middot; LLM</text>
+<text x="630" y="421" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">async HTTP + WebSocket</text>
+<text x="630" y="437" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">rate-limited &middot; retry w/ backoff</text>
+
+<!-- Router -> Service -->
+<line x1="370" y1="240" x2="630" y2="170" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="480" y="198" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">dispatch</text>
+
+<!-- Service -> Graph Engine -->
+<line x1="630" y1="210" x2="630" y2="240" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#arrGold)"/>
+<text x="640" y="228" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">invoke graph</text>
+
+<!-- Service -> External Calls -->
+<line x1="630" y1="245" x2="630" y2="360" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="640" y="308" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">async outbound</text>
+
+<!-- Column 4: DB Layer + Response -->
+<rect fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" x="790" y="40" width="260" height="680" rx="8"/>
+<text x="810" y="62" fill="currentColor" font="700 13px ui-sans-serif, system-ui, sans-serif">Database Layer &middot; Response</text>
+
+<rect fill="none" stroke="#38c6f4" stroke-width="1.5" x="810" y="130" width="220" height="70" rx="6"/>
+<text x="920" y="155" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Pydantic Schema</text>
+<text x="920" y="172" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">DTO validation in / out</text>
+
+<rect fill="none" stroke="#38c6f4" stroke-width="1.5" x="810" y="230" width="220" height="80" rx="6"/>
+<text x="920" y="258" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">SQLAlchemy ORM</text>
+<text x="920" y="275" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">10 models &middot; 21 tables</text>
+<text x="920" y="291" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">session &middot; commit &middot; flush</text>
+
+<rect fill="none" stroke="#38c6f4" stroke-width="1.5" x="810" y="340" width="220" height="70" rx="6"/>
+<text x="920" y="365" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">Alembic Migrations</text>
+<text x="920" y="382" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">schema versioning</text>
+
+<!-- JSON Response -->
+<rect fill="none" stroke="#e94560" stroke-width="1.5" x="810" y="470" width="220" height="110" rx="6"/>
+<text x="920" y="498" text-anchor="middle" fill="currentColor" font="600 12px ui-sans-serif, system-ui, sans-serif">JSON Response</text>
+<text x="920" y="515" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Pydantic serialised</text>
+<text x="920" y="531" text-anchor="middle" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">content-type: application/json</text>
+
+<!-- Service -> DB (forward) -->
+<line x1="630" y1="280" x2="920" y2="165" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="770" y="218" fill="currentColor" font="10px ui-sans-serif, system-ui, sans-serif">query / persist</text>
+
+<!-- DB -> Service (return, dashed blue) -->
+<line x1="920" y1="165" x2="630" y2="245" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrBlue)"/>
+<text x="770" y="218" fill="#38c6f4" font="10px ui-sans-serif, system-ui, sans-serif">return rows</text>
+
+<!-- Service -> Response -->
+<line x1="630" y1="245" x2="920" y2="525" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrRed)"/>
+<text x="780" y="385" fill="#e94560" font="10px ui-sans-serif, system-ui, sans-serif">Pydantic response</text>
+
+<!-- Optional WebSocket (dashed gold) -->
+<line x1="630" y1="375" x2="1050" y2="525" stroke="#f4d03f" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrGold)"/>
+<text x="850" y="445" fill="#f4d03f" font="10px ui-sans-serif, system-ui, sans-serif">optional WS stream</text>
+
+<!-- Response -> Client (return path) -->
+<line x1="920" y1="580" x2="140" y2="455" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="500" y="500" fill="currentColor" font="11px ui-sans-serif, system-ui, sans-serif">HTTP 200 JSON (or WS frame)</text>
+
+<!-- Legend -->
+<text x="30" y="710" fill="currentColor" opacity="0.7" font="11px ui-sans-serif, system-ui, sans-serif">Legend: solid = request path &middot; <tspan fill="#e94560">&#9632;</tspan> service (orchestrator) &middot; <tspan fill="#f4d03f">&#9632;</tspan> graph / optional path &middot; <tspan fill="#38c6f4">&#9632;</tspan> DB layer &middot; dashed = return flow.</text>
+</svg>
+</figure>

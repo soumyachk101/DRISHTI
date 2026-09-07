@@ -1,0 +1,175 @@
+<figure>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="End-to-end data flow: from discovery and ingestion through graph analysis and event-driven recompute to output dashboards, maps, and alerts">
+ <title>End-to-End Data Flow</title>
+ <desc>Five phases: discovery (agent, nmap, extension) feed ingestion (POST, validate, persist), which feeds analysis (graph build, Yen's k-shortest, price paths, aggregate), with event triggers causing recompute, and seven outputs rendered to the user</desc>
+
+ <!-- Background grid (subtle) -->
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+ <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1a1a2e" stroke-width="0.5"/>
+ </pattern>
+ <rect width="1200" height="760" fill="url(#grid)" opacity="0.4"/>
+
+ <!-- Phase 1 - DISCOVERY (horizontal) -->
+ <rect x="20" y="20" width="1160" height="130" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5" opacity="0.4"/>
+ <text x="40" y="46" fill="#38c6f4" font-size="11" font-family="system-ui, sans-serif" font-weight="700">Phase 1 — DISCOVERY</text>
+ <line x1="20" y1="52" x2="1180" y2="52" stroke="#38c6f4" stroke-width="0.6" opacity="0.5"/>
+
+ <rect x="40" y="62" width="340" height="76" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="210" y="84" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">👁️ Agent</text>
+ <text x="210" y="101" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">dns / conn / devices scan</text>
+ <text x="210" y="116" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ HTTPS POST</text>
+
+ <rect x="410" y="62" width="340" height="76" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="580" y="84" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔎 Deep Scan</text>
+ <text x="580" y="101" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">nmap + NVD CVE</text>
+ <text x="580" y="116" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ scheduled</text>
+
+ <rect x="780" y="62" width="360" height="76" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="960" y="84" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🧩 Extension</text>
+ <text x="960" y="101" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">URL telemetry</text>
+ <text x="960" y="116" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ HTTPS POST</text>
+
+ <!-- Arrow: D1→I1 -->
+ <line x1="380" y1="100" x2="408" y2="100" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="388" y="84" width="28" height="14" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="402" y="95" fill="#38c6f4" font-size="9" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS</text>
+
+ <!-- Arrow: D2→I2 -->
+ <line x1="750" y1="100" x2="778" y2="100" stroke="#38c6f4" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowhead)"/>
+ <rect x="754" y="84" width="48" height="14" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="778" y="95" fill="#38c6f4" font-size="9" font-family="system-ui, sans-serif" text-anchor="middle">scheduled</text>
+
+ <!-- Arrow: D3→I1 -->
+ <line x1="1140" y1="100" x2="1140" y2="272" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+ <!-- Phase 2 - INGEST (horizontal) -->
+ <rect x="20" y="160" width="1160" height="130" rx="8" fill="#16213e" stroke="#38c6f4" stroke-width="1.5" opacity="0.4"/>
+ <text x="40" y="186" fill="#38c6f4" font-size="11" font-family="system-ui, sans-serif" font-weight="700">Phase 2 — INGESTION</text>
+ <line x1="20" y1="192" x2="1180" y2="192" stroke="#38c6f4" stroke-width="0.6" opacity="0.5"/>
+
+ <rect x="40" y="200" width="340" height="76" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="210" y="222" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">📥 POST /api/v1/ingest</text>
+ <text x="210" y="240" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">JSON payload</text>
+
+ <rect x="410" y="200" width="340" height="76" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="580" y="222" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔍 Validate + Transform</text>
+ <text x="580" y="240" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Pydantic schemas</text>
+
+ <rect x="780" y="200" width="360" height="76" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="960" y="222" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">💾 Persist</text>
+ <text x="960" y="240" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">SQLAlchemy ORM</text>
+
+ <!-- Arrow: I1→I2→I3 -->
+ <line x1="380" y1="238" x2="408" y2="238" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <text x="392" y="232" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" text-anchor="middle">→</text>
+
+ <line x1="750" y1="238" x2="778" y2="238" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <text x="762" y="232" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" text-anchor="middle">→</text>
+
+ <!-- Phase 3 - ANALYSIS (vertical stack) -->
+ <rect x="20" y="310" width="1160" height="180" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.4"/>
+ <text x="40" y="336" fill="#e94560" font-size="11" font-family="system-ui, sans-serif" font-weight="700">Phase 3 — GRAPH ANALYSIS</text>
+ <line x1="20" y1="342" x2="1180" y2="342" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
+
+ <rect x="40" y="350" width="1120" height="56" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="600" y="372" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🕸️ Build NetworkX DiGraph</text>
+ <text x="600" y="390" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Nodes = assets · Edges = reachability</text>
+
+ <rect x="40" y="408" width="1120" height="56" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="600" y="430" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔍 Yen's k-Shortest</text>
+ <text x="600" y="448" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">All Internet → jewel paths</text>
+
+ <rect x="40" y="466" width="1120" height="56" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="600" y="488" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">💰 Price Every Path</text>
+ <text x="600" y="506" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">CVSS × blast radius × $</text>
+
+ <!-- Arrow I3→A1 -->
+ <line x1="960" y1="276" x2="960" y2="348" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="968" y="304" width="70" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="1003" y="316" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">→ graph</text>
+
+ <!-- Vertical arrows between analysis steps -->
+ <line x1="600" y1="406" x2="600" y2="406" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <line x1="600" y1="464" x2="600" y2="464" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+ <!-- Phase 4 - TRIGGER (vertical stack) -->
+ <rect x="20" y="510" width="1160" height="140" rx="8" fill="#16213e" stroke="#f4d03f" stroke-width="1.5" opacity="0.4"/>
+ <text x="40" y="536" fill="#f4d03f" font-size="11" font-family="system-ui, sans-serif" font-weight="700">Phase 4 — EVENT-DRIVEN RECOMPUTE</text>
+ <line x1="20" y1="542" x2="1180" y2="542" stroke="#f4d03f" stroke-width="0.6" opacity="0.5"/>
+
+ <!-- 5 triggers in a row -->
+ <rect x="40" y="550" width="210" height="44" rx="5" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="145" y="568" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">✅ Finding resolved</text>
+ <text x="145" y="584" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ trigger recompute</text>
+
+ <rect x="270" y="550" width="210" height="44" rx="5" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="375" y="568" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🆕 New finding</text>
+ <text x="375" y="584" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ trigger recompute</text>
+
+ <rect x="500" y="550" width="210" height="44" rx="5" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="605" y="568" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">💎 Asset added/removed</text>
+ <text x="605" y="584" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ trigger recompute</text>
+
+ <rect x="730" y="550" width="210" height="44" rx="5" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="835" y="568" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔧 Vuln patched</text>
+ <text x="835" y="584" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ trigger recompute</text>
+
+ <rect x="960" y="550" width="200" height="44" rx="5" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="1060" y="568" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🗑️ Asset removed</text>
+ <text x="1060" y="584" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">→ trigger recompute</text>
+
+ <!-- Arrow: Triggers → A1 (dashed) -->
+ <line x1="960" y1="522" x2="600" y2="406" stroke="#f4d03f" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#arrow-dash)"/>
+ <rect x="780" y="456" width="100" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="830" y="468" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">recompute graph</text>
+
+ <!-- Phase 5 - OUTPUT (horizontal) -->
+ <rect x="20" y="670" width="1160" height="130" rx="8" fill="#0f3460" stroke="#e94560" stroke-width="1.5" opacity="0.4"/>
+ <text x="40" y="696" fill="#e94560" font-size="11" font-family="system-ui, sans-serif" font-weight="700">Phase 5 — OUTPUT</text>
+ <line x1="20" y1="702" x2="1180" y2="702" stroke="#e94560" stroke-width="0.6" opacity="0.5"/>
+
+ <rect x="40" y="710" width="150" height="58" rx="5" fill="#0f3460" stroke="#e94560" stroke-width="1.2"/>
+ <text x="115" y="728" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">📊 Dashboard</text>
+ <text x="115" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Exposure KPIs</text>
+
+ <rect x="205" y="710" width="150" height="58" rx="5" fill="#0f3460" stroke="#e94560" stroke-width="1.2"/>
+ <text x="280" y="728" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🕸️ Attack Map</text>
+ <text x="280" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">ReactFlow visualization</text>
+
+ <rect x="370" y="710" width="150" height="58" rx="5" fill="#0f3460" stroke="#e94560" stroke-width="1.2"/>
+ <text x="445" y="728" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔍 Breach Sim</text>
+ <text x="445" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Step-by-step paths</text>
+
+ <rect x="535" y="710" width="150" height="58" rx="5" fill="#0f3460" stroke="#e94560" stroke-width="1.2"/>
+ <text x="610" y="728" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🚨 Findings</text>
+ <text x="610" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Severity-ranked table</text>
+
+ <rect x="700" y="710" width="150" height="58" rx="5" fill="#0f3460" stroke="#e94560" stroke-width="1.2"/>
+ <text x="775" y="728" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🛠️ Remediation</text>
+ <text x="775" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Ansible playbooks</text>
+
+ <rect x="865" y="710" width="150" height="58" rx="5" fill="#0f3460" stroke="#e94560" stroke-width="1.2"/>
+ <text x="940" y="728" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">💬 Telegram</text>
+ <text x="940" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Push alerts</text>
+
+ <rect x="1030" y="710" width="150" height="58" rx="5" fill="#16213e" stroke="#38c6f4" stroke-width="1.2"/>
+ <text x="1105" y="728" fill="#e0e0e0" font-size="10" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">📡 Live Watch</text>
+ <text x="1105" y="744" fill="#aaa" font-size="9" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Force-directed map</text>
+
+ <!-- Arrow: Analysis → Output -->
+ <line x1="600" y1="522" x2="600" y2="668" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="608" y="630" width="80" height="16" rx="3" fill="#0a0a1a" opacity="0.9"/>
+ <text x="648" y="642" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">$ at risk</text>
+
+ <!-- Arrow markers -->
+ <defs>
+ <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" opacity="0.7"/>
+ </marker>
+ <marker id="arrow-dash" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#f4d03f" opacity="0.8"/>
+ </marker>
+ </defs>
+ </svg>
+ <figcaption><strong>Figure 4.</strong> End-to-End Data Flow — five phases: DISCOVERY (agent, nmap, extension) feeds INGESTION (REST POST, validate, persist) which feeds ANALYSIS (graph build → Yen's shortest paths → price → aggregate). Events trigger live recompute; seven output surfaces surface dollar-at-risk to the analyst.</figcaption>
+</figure>

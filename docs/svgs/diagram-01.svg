@@ -1,0 +1,113 @@
+<figure>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" role="img" aria-label="C1 System Context: analyst and external services interact with the Drishti platform via Web UI, REST API, Edge Agent, and Chrome Extension">
+ <title>C1 — System Context</title>
+ <desc>Security analyst uses Web UI; Edge Agent and Chrome Extension ingest data; API connects to NVD, Telegram, DNS, and nmap</desc>
+
+ <!-- EXTERNAL subgraph boundary -->
+ <rect x="40" y="40" width="1020" height="280" rx="10" ry="10"
+ fill="#0f3460" stroke="#38c6f4" stroke-width="1.5" opacity="0.3"/>
+ <text x="60" y="68" fill="#e0e0e0" font-size="12" font-family="system-ui, sans-serif" font-weight="600">EXTERNAL</text>
+
+ <!-- DRISHTI subgraph boundary -->
+ <rect x="40" y="420" width="1020" height="340" rx="10" ry="10"
+ fill="#0f3460" stroke="#e94560" stroke-width="2" opacity="0.3"/>
+ <text x="60" y="448" fill="#e94560" font-size="12" font-family="system-ui, sans-serif" font-weight="700">DRISHTI Platform</text>
+
+ <!-- Analyst node -->
+ <rect x="60" y="88" width="200" height="80" rx="6" fill="#1a1a2e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="160" y="110" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">👤 Security Analyst</text>
+ <text x="160" y="128" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Pricing, triage, remediation</text>
+
+ <!-- External services -->
+ <rect x="380" y="88" width="160" height="60" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="460" y="110" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🌐 NVD API</text>
+ <text x="460" y="128" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">CVE database</text>
+
+ <rect x="580" y="88" width="160" height="60" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="660" y="110" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">💬 Telegram</text>
+ <text x="660" y="128" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Push alerts</text>
+
+ <rect x="780" y="88" width="160" height="60" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="860" y="110" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔍 DNS / mDNS</text>
+ <text x="860" y="128" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Device discovery</text>
+
+ <rect x="380" y="200" width="160" height="60" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="460" y="222" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🔎 nmap</text>
+ <text x="460" y="240" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Deep scanner</text>
+
+ <!-- Drishti platform nodes -->
+ <rect x="80" y="480" width="220" height="80" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="2"/>
+ <text x="190" y="502" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🌐 Web UI</text>
+ <text x="190" y="520" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">React + TypeScript</text>
+
+ <rect x="440" y="480" width="220" height="80" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="2"/>
+ <text x="550" y="502" fill="#fff" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🖥️ Backend API</text>
+ <text x="550" y="520" fill="#ccc" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">FastAPI</text>
+
+ <rect x="80" y="620" width="220" height="80" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="190" y="642" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">👁️ Edge Agent</text>
+ <text x="190" y="660" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Python stdlib</text>
+
+ <rect x="440" y="620" width="220" height="80" rx="6" fill="#16213e" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="550" y="642" fill="#e0e0e0" font-size="11" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">🧩 Chrome Extension</text>
+ <text x="550" y="660" fill="#aaa" font-size="10" font-family="system-ui, sans-serif" font-style="italic" text-anchor="middle">Manifest V3</text>
+
+ <!-- Vertical divider between subgraphs -->
+ <line x1="40" y1="340" x2="1060" y2="340" stroke="#38c6f4" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.4"/>
+
+ <!-- ARROWS with labels -->
+
+ <!-- Analyst → Web UI -->
+ <line x1="160" y1="168" x2="160" y2="478" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="165" y="310" width="100" height="20" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="215" y="324" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">HTTPS + JWT</text>
+
+ <!-- Web UI → API -->
+ <line x1="300" y1="520" x2="438" y2="520" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="344" y="503" width="90" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="389" y="516" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">REST / JSON</text>
+
+ <!-- Agent → API -->
+ <line x1="300" y1="660" x2="438" y2="600" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="300" y="612" width="100" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="350" y="625" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">POST /ingest</text>
+
+ <!-- Extension → API -->
+ <line x1="660" y1="660" x2="660" y2="562" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+ <rect x="665" y="592" width="110" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="720" y="605" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">POST /urltrust</text>
+
+ <!-- API → NVD -->
+ <line x1="550" y1="480" x2="460" y2="148" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <rect x="490" y="334" width="80" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="530" y="347" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">CVE lookup</text>
+
+ <!-- API → Telegram -->
+ <line x1="660" y1="520" x2="660" y2="148" stroke="#f4d03f" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <rect x="665" y="334" width="100" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="715" y="347" fill="#f4d03f" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">Push notifications</text>
+
+ <!-- Agent → DNS -->
+ <line x1="190" y1="620" x2="280" y2="148" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <rect x="198" y="374" width="110" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="253" y="387" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">mDNS / DNS queries</text>
+
+ <!-- API → nmap -->
+ <line x1="550" y1="620" x2="460" y2="260" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#arrowhead)" stroke-dasharray="6,3"/>
+ <rect x="494" y="420" width="80" height="18" rx="3" fill="#0a0a1a" opacity="0.85"/>
+ <text x="534" y="433" fill="#38c6f4" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">subprocess</text>
+
+ <!-- Arrow marker definition -->
+ <defs>
+ <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" opacity="0.7"/>
+ </marker>
+ </defs>
+
+ <!-- Set currentColor for all strokes -->
+ <g color="#666" style="stroke:currentColor">
+ <!-- most strokes set individually above; this provides fallback -->
+ </g>
+ </svg>
+ <figcaption><strong>Figure 1.</strong> C1 System Context — the Security Analyst and external services (NVD, Telegram, DNS, nmap) interact with the Drishti platform through the Web UI, Backend API, Edge Agent, and Chrome Extension.</figcaption>
+</figure>

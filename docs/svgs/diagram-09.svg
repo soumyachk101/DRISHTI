@@ -1,0 +1,241 @@
+<figure>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-label="Risk Scoring Model: four weighted risk inputs flow through a node-price formula and path-cost formula to produce node scores, dollar prices, and severity ratings">
+ <defs>
+ <marker id="ah4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#38c6f4"/></marker>
+ <marker id="ah4-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e94560"/></marker>
+ <marker id="ah4-gold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f4d03f"/></marker>
+ <marker id="ah4-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#22c55e"/></marker>
+ </defs>
+ <rect width="960" height="760" fill="#0a0a1a" rx="6"/>
+ <text x="480" y="28" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="currentColor" letter-spacing="0.5">Risk Scoring Model</text>
+ <text x="480" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Four inputs, four weights → weighted formula → node price & path cost → three outputs</text>
+
+ <!-- ======= SECTION 1: INPUTS (leftmost) ======= -->
+ <rect x="14" y="58" width="200" height="640" rx="8" fill="#16213e" stroke="currentColor" stroke-width="1.5"/>
+ <text x="114" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x1F4E5; INPUTS</text>
+ <text x="114" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Each factor feeds a weight</text>
+
+ <!-- F1: CVSS -->
+ <rect x="24" y="108" width="180" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="114" y="126" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F4CB; CVSS Base Score</text>
+ <text x="114" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.75">0.0 – 10.0</text>
+ <text x="114" y="156" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.55">Industry standard vuln severity</text>
+
+ <!-- F2: Criticality -->
+ <rect x="24" y="172" width="180" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="114" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F48E; Asset Criticality</text>
+ <text x="114" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.75">1× – 5× multiplier</text>
+ <text x="114" y="220" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.55">Business impact factor</text>
+
+ <!-- F3: Exposure -->
+ <rect x="24" y="236" width="180" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="114" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F310; Exposure Score</text>
+ <text x="114" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.75">Public vs Segmented</text>
+ <text x="114" y="284" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.55">Network accessibility</text>
+
+ <!-- F4: Blast Radius -->
+ <rect x="24" y="300" width="180" height="54" rx="4" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="114" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F4A5; Blast Radius</text>
+ <text x="114" y="334" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.75">Downstream impact</text>
+ <text x="114" y="348" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.55">Dependencies count × severity</text>
+
+ <!-- ======= SECTION 2: WEIGHTS ======= -->
+ <rect x="224" y="58" width="120" height="640" rx="8" fill="#0f0a0e" stroke="#e94560" stroke-width="1.5"/>
+ <text x="284" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#e94560">&#x2696;&#xFE0F; WEIGHTS</text>
+ <text x="284" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Fixed per-input</text>
+
+ <!-- W1 -->
+ <rect x="234" y="108" width="100" height="54" rx="4" fill="#e94560" stroke="#ff6b6b" stroke-width="2"/>
+ <text x="284" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#fff">40%</text>
+ <text x="284" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">CVSS weight</text>
+
+ <!-- W2 -->
+ <rect x="234" y="172" width="100" height="54" rx="4" fill="#e94560" stroke="#ff6b6b" stroke-width="2"/>
+ <text x="284" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#fff">30%</text>
+ <text x="284" y="216" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Crit weight</text>
+
+ <!-- W3 -->
+ <rect x="234" y="236" width="100" height="54" rx="4" fill="#e94560" stroke="#ff6b6b" stroke-width="2"/>
+ <text x="284" y="260" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#fff">20%</text>
+ <text x="284" y="280" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Exposure</text>
+
+ <!-- W4 -->
+ <rect x="234" y="300" width="100" height="54" rx="4" fill="#e94560" stroke="#ff6b6b" stroke-width="2"/>
+ <text x="284" y="324" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#fff">10%</text>
+ <text x="284" y="344" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Blast</text>
+
+ <!-- Arrows: Inputs → Weights -->
+ <line x1="204" y1="135" x2="224" y2="135" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <text x="216" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.4</text>
+ <line x1="204" y1="199" x2="224" y2="199" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <text x="216" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.3</text>
+ <line x1="204" y1="263" x2="224" y2="263" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <text x="216" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.2</text>
+ <line x1="204" y1="327" x2="224" y2="327" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <text x="216" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#38c6f4">0.1</text>
+
+ <!-- Arrow Weights → Formulas -->
+ <line x1="344" y1="380" x2="344" y2="410" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah4-red)"/>
+ <text x="344" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">into</text>
+
+ <!-- ======= SECTION 3: FORMULAS ======= -->
+ <rect x="354" y="60" width="260" height="640" rx="8" fill="#16213e" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="484" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#f4d03f">&#x1F9EE; FORMULAS</text>
+ <text x="484" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Weighted math engine</text>
+
+ <!-- Node Price formula -->
+ <rect x="364" y="108" width="240" height="120" rx="6" fill="#0f3460" stroke="#f4d03f" stroke-width="2"/>
+ <text x="484" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#f4d03f">Node Price</text>
+ <text x="374" y="154" font-family="monospace,sans-serif" font-size="10" fill="currentColor" opacity="0.9">Price = (CVSS × 0.40)</text>
+ <text x="374" y="170" font-family="monospace,sans-serif" font-size="10" fill="currentColor" opacity="0.9"> + (Crit × 0.30)</text>
+ <text x="374" y="186" font-family="monospace,sans-serif" font-size="10" fill="currentColor" opacity="0.9"> + (Exp × 0.20)</text>
+ <text x="374" y="202" font-family="monospace,sans-serif" font-size="10" fill="currentColor" opacity="0.9"> + (Blast × 0.10)</text>
+ <text x="484" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">∈ [0, 10]</text>
+
+ <!-- Mechanism label -->
+ <rect x="374" y="232" width="220" height="28" rx="4" fill="#0a0a1a" stroke="#f4d03f" stroke-width="1"/>
+ <text x="484" y="250" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f">Higher = worse risk · drives dollar price</text>
+
+ <!-- Path Cost formula -->
+ <rect x="364" y="276" width="240" height="100" rx="6" fill="#0f3460" stroke="#f4d03f" stroke-width="2"/>
+ <text x="484" y="298" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#f4d03f">Path Cost</text>
+ <text x="374" y="322" font-family="monospace,sans-serif" font-size="10" fill="currentColor" opacity="0.9">Cost = Σ(Exploit Cost)</text>
+ <text x="374" y="338" font-family="monospace,sans-serif" font-size="10" fill="currentColor" opacity="0.9"> + Blast × CrownJewel</text>
+ <text x="374" y="354" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.75">plus breach + remediation</text>
+
+ <!-- Mechanism label -->
+ <rect x="374" y="382" width="220" height="28" rx="4" fill="#0a0a1a" stroke="#f4d03f" stroke-width="1"/>
+ <text x="484" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f">Sum of all hop prices · crowns add blast</text>
+
+ <!-- Example calculation -->
+ <rect x="364" y="418" width="240" height="88" rx="6" fill="#0a0a1a" stroke="#38c6f4" stroke-width="1"/>
+ <text x="484" y="436" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#38c6f4">&#x1F4DD; Worked Example</text>
+ <text x="374" y="454" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Node(DB) = (9.1×0.4)</text>
+ <text x="374" y="468" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> + (5×3.0×0.3) + … ≈ $500K</text>
+ <text x="374" y="482" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Node(Monitor) = $8K (low all-round)</text>
+ <text x="374" y="496" font-family="monospace,sans-serif" font-size="9" fill="#f4d03f">Path(3-hop) = $8K+$15K+$90K+$500K+blast</text>
+ <text x="374" y="504" font-family="monospace,sans-serif" font-size="9" fill="#f4d03f"> ≈ $118K or $725K</text>
+
+ <!-- Arrow Formulas → Output -->
+ <line x1="484" y1="520" x2="484" y2="560" stroke="#f4d03f" stroke-width="2" marker-end="url(#ah4-gold)"/>
+ <text x="484" y="546" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#f4d03f">writes</text>
+
+ <!-- ======= SECTION 4: OUTPUTS ======= -->
+ <rect x="624" y="58" width="200" height="640" rx="8" fill="#16213e" stroke="currentColor" stroke-width="1.5"/>
+ <text x="724" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38c6f4">&#x1F4E4; OUTPUTS</text>
+ <text x="724" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.6">Per-node and per-path scores</text>
+
+ <!-- Arrow from formula section to output section -->
+ <line x1="614" y1="280" x2="624" y2="280" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+
+ <!-- O1: Node Score -->
+ <rect x="634" y="108" width="180" height="80" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="724" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F3AF; Node Score</text>
+ <text x="724" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.8">0 – 10 scale</text>
+ <text x="724" y="166" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.7">Directly from formula above</text>
+ <text x="724" y="180" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.55">Used for ranking nodes</text>
+
+ <!-- Bar chart showing score range -->
+ <rect x="644" y="184" width="160" height="16" rx="2" fill="#0a0a1a" stroke="none"/>
+ <rect x="644" y="184" width="130" height="16" rx="2" fill="#22c55e"/>
+ <text x="724" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#fff">Low</text>
+ <rect x="774" y="184" width="10" height="16" rx="1" fill="#f4d03f"/>
+ <text x="784" y="196" font-family="system-ui,sans-serif" font-size="8" fill="#f4d03f">Med</text>
+ <rect x="784" y="184" width="10" height="16" rx="1" fill="#e94560"/>
+ <text x="800" y="196" font-family="system-ui,sans-serif" font-size="8" fill="#e94560">High</text>
+
+ <!-- O2: Dollar Price -->
+ <rect x="634" y="212" width="180" height="80" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="724" y="234" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F4B0; Dollar Price</text>
+ <text x="724" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.8">$0 – $1M+ per node</text>
+ <text x="724" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.7">Score × business context ×</text>
+ <text x="724" y="284" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.7">remediation cost estimate</text>
+
+ <!-- O3: Severity -->
+ <rect x="634" y="300" width="180" height="80" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="724" y="322" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x26A0;&#xFE0F; Severity</text>
+ <text x="724" y="344" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.8">Critical / High / Med / Low</text>
+ <text x="724" y="358" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.7">Score bucketed to 4 bands</text>
+ <text x="724" y="372" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.55">Drives alert threshold</text>
+
+ <!-- Severity bands -->
+ <rect x="644" y="378" width="160" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>
+ <rect x="644" y="378" width="20" height="14" rx="2" fill="#22c55e"/>
+ <text x="654" y="390" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#fff">L</text>
+ <rect x="664" y="378" width="30" height="14" rx="2" fill="#f4d03f"/>
+ <text x="679" y="390" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#1a1a2e">M</text>
+ <rect x="694" y="378" width="40" height="14" rx="2" fill="#e94560"/>
+ <text x="714" y="390" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#fff">H</text>
+ <rect x="734" y="378" width="50" height="14" rx="2" fill="#dc2626"/>
+ <text x="759" y="390" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#fff">C</text>
+ <text x="799" y="390" font-family="system-ui,sans-serif" font-size="8" fill="currentColor" opacity="0.5">4 bands</text>
+
+ <!-- ======= Bottom section: example node price and blast radius effect ======= -->
+ <rect x="14" y="300" width="936" height="310" rx="8" fill="#16213e" stroke="currentColor" stroke-width="1.5"/>
+ <text x="482" y="322" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="currentColor">&#x1F4CA; How the Formula Produces Dollar Values</text>
+
+ <!-- Mechanism: Node price -->
+ <rect x="24" y="334" width="300" height="120" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="174" y="352" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#38c6f4">&#x1F4CB; Step 1: Node Price</text>
+ <text x="34" y="372" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Each node gets a score 0–10:</text>
+ <text x="34" y="388" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> CVSS 9.1 × 0.40 = 3.64</text>
+ <text x="34" y="404" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> Crit 5.0 × 0.30 = 1.50</text>
+ <text x="34" y="420" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> Exp 4.0 × 0.20 = 0.80</text>
+ <text x="34" y="436" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> Blast 3.0 × 0.10 = 0.30</text>
+ <text x="34" y="450" font-family="monospace,sans-serif" font-size="10" fill="#f4d03f" font-weight="600"> Total = 6.24 → $500K (DB)</text>
+
+ <!-- Arrow to dollar conversion -->
+ <line x1="324" y1="380" x2="344" y2="380" stroke="#38c6f4" stroke-width="1.5" marker-end="url(#ah4)"/>
+ <text x="338" y="374" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">×$</text>
+ <text x="338" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#38c6f4">factor</text>
+
+ <!-- Mechanism: Blast Radius amplification -->
+ <rect x="354" y="334" width="260" height="120" rx="6" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/>
+ <text x="482" y="352" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#e94560">&#x1F4A5; Step 2: Blast Radius</text>
+ <text x="364" y="372" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Compromising node X also:</text>
+ <text x="364" y="388" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> · Counts all downstream nodes</text>
+ <text x="364" y="404" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> · Multiplies by their prices</text>
+ <text x="364" y="420" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85"> · If DB is downstream → adds $500K</text>
+ <text x="364" y="436" font-family="monospace,sans-serif" font-size="9" fill="#f4d03f">Blast(DB) = $500K × count($)</text>
+ <text x="364" y="450" font-family="monospace,sans-serif" font-size="9" fill="#f4d03f">Path cost inflates dramatically</text>
+
+ <!-- Arrow blast → path -->
+ <line x1="614" y1="394" x2="624" y2="394" stroke="#e94560" stroke-width="1.5" marker-end="url(#ah4-red)"/>
+ <text x="618" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e94560">adds</text>
+
+ <!-- Mechanism: Path cost -->
+ <rect x="624" y="334" width="160" height="120" rx="6" fill="#0f3460" stroke="#f4d03f" stroke-width="1.5"/>
+ <text x="704" y="352" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#f4d03f">&#x1F4C8; Step 3: Path Cost</text>
+ <text x="634" y="372" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Σ(node prices) along path</text>
+ <text x="634" y="388" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">+ blast × crown jewel</text>
+ <text x="634" y="404" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">+ breach cost</text>
+ <text x="634" y="420" font-family="monospace,sans-serif" font-size="9" fill="currentColor" opacity="0.85">+ remediation estimate</text>
+ <text x="634" y="440" font-family="monospace,sans-serif" font-size="10" fill="#f4d03f" font-weight="600">P1 = $45K+$180K+$500K</text>
+ <text x="634" y="454" font-family="monospace,sans-serif" font-size="10" fill="#f4d03f" font-weight="600"> + blast = $725K</text>
+
+ <!-- Severity derivation -->
+ <rect x="794" y="334" width="160" height="100" rx="6" fill="#0f3460" stroke="#38c6f4" stroke-width="1.5"/>
+ <text x="874" y="352" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#38c6f4">&#x26A0;&#xFE0F; Step 4: Severity</text>
+ <text x="804" y="372" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Node score 8.0+ → Critical</text>
+ <text x="804" y="388" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Path cost >$500K → Critical</text>
+ <text x="804" y="404" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">$100K–$500K → High</text>
+ <text x="804" y="420" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">&lt;$100K → Medium</text>
+
+ <!-- Footer summary -->
+ <rect x="14" y="618" width="936" height="68" rx="6" fill="#0f3460" stroke="currentColor" stroke-width="1"/>
+ <text x="482" y="638" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">&#x1F4A1; Key Takeaway</text>
+ <text x="24" y="658" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">CVSS × 0.40 + Criticality × 0.30 + Exposure × 0.20 + Blast × 0.10 = Node Score (0–10). Multiply by business context to get Dollar Price.</text>
+ <text x="24" y="674" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Path Cost = Σ(node prices) + blast × crown jewel + breach + remediation. Severity bands convert scores to alert thresholds.</text>
+
+ <!-- Legend -->
+ <rect x="14" y="700" width="936" height="40" rx="4" fill="#0f3460" stroke="currentColor" stroke-width="1"/>
+ <rect x="24" y="714" width="16" height="12" rx="2" fill="#0f3460" stroke="#38c6f4" stroke-width="2"/>
+ <text x="44" y="724" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Input / Output block</text>
+ <rect x="120" y="714" width="16" height="12" rx="2" fill="#e94560" stroke="#ff6b6b" stroke-width="2"/>
+ <text x="140" y="724" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Weight block</text>
+ <rect x="210" y="714" width="16" height="12" rx="2" fill="#0f3460" stroke="#f4d03f" stroke-width="2"/>
+ <text x="230" y="724" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.85">Formula block</text>
+ <text x="310" y="724" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="currentColor" opacity="0.7">Arrow label = data carried (weight value, 'into', 'writes', 'adds')</text>
+ </svg>
+ <figcaption>Risk Scoring Model — four inputs (CVSS, Criticality, Exposure, Blast Radius) are weighted at 40/30/20/10 and fed into the Node Price formula; Path Cost sums hop prices plus blast-radius amplification; outputs are a 0–10 Node Score, Dollar Price ($0–$1M+), and Severity band (Critical/High/Med/Low).</figcaption>
+</figure>
